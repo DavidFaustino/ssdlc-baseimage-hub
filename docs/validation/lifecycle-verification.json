@@ -1,0 +1,167 @@
+{
+  "checks": [
+    {
+      "name": "Quatro destinos preservados",
+      "pass": true
+    },
+    {
+      "name": "Operação cobre três camadas",
+      "pass": true
+    },
+    {
+      "name": "Resumo de certification",
+      "pass": true
+    },
+    {
+      "name": "Card abre camada certification",
+      "pass": true
+    },
+    {
+      "name": "Resumo de derivation",
+      "pass": true
+    },
+    {
+      "name": "Card abre camada derivation",
+      "pass": true
+    },
+    {
+      "name": "Resumo de application",
+      "pass": true
+    },
+    {
+      "name": "Card abre camada application",
+      "pass": true
+    },
+    {
+      "name": "Seis produtores sem contar coletores",
+      "pass": true
+    },
+    {
+      "name": "Filtro por processo certification",
+      "pass": true
+    },
+    {
+      "name": "Filtro persiste após refresh certification",
+      "pass": true
+    },
+    {
+      "name": "Filtro por processo derivation",
+      "pass": true
+    },
+    {
+      "name": "Filtro persiste após refresh derivation",
+      "pass": true
+    },
+    {
+      "name": "Filtro por processo application",
+      "pass": true
+    },
+    {
+      "name": "Filtro persiste após refresh application",
+      "pass": true
+    },
+    {
+      "name": "Família e camada combinadas",
+      "pass": true
+    },
+    {
+      "name": "Certificação tem origem upstream e ponto próprio",
+      "pass": true
+    },
+    {
+      "name": "Certificação mostra todas derivações",
+      "pass": true
+    },
+    {
+      "name": "Certificação tem scan observado",
+      "pass": true
+    },
+    {
+      "name": "Atualização da certificação tem binding próprio",
+      "pass": true
+    },
+    {
+      "name": "Recibo identifica certificação e não dispara filhos",
+      "pass": true
+    },
+    {
+      "name": "Parada da derivação tem etapa e autoridade",
+      "pass": true
+    },
+    {
+      "name": "Modalidade real não é inventada",
+      "pass": true
+    },
+    {
+      "name": "Aplicação permanece ligada ao pai efetivamente usado",
+      "pass": true
+    },
+    {
+      "name": "Run da aplicação identificado como CI consumidor",
+      "pass": true
+    },
+    {
+      "name": "Controle da aplicação sem aprovação herdada",
+      "pass": true
+    },
+    {
+      "name": "Reexecução usa workflow da aplicação",
+      "pass": true
+    },
+    {
+      "name": "Pedido preserva camada da aplicação",
+      "pass": true
+    },
+    {
+      "name": "Aplicação não recebe atualização de base por atalho",
+      "pass": true
+    },
+    {
+      "name": "Leitor não reexecuta app",
+      "pass": true
+    },
+    {
+      "name": "Pedidos não criam tentativas",
+      "pass": true
+    },
+    {
+      "name": "Ausência de run de aplicação não comprova ausência de consumidor",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow operation",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow runs",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow image/cert-ubi9",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow image/java21-18",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow image/payments-42",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow run/run-601",
+      "pass": true
+    },
+    {
+      "name": "Sem erros JavaScript",
+      "pass": true
+    },
+    {
+      "name": "Sem rede externa",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "scope": "Representação sintética de certificação, derivação e CI de aplicação; não executa nem audita workflows corporativos."
+}

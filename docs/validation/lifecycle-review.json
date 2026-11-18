@@ -1,0 +1,288 @@
+{
+  "review": "BMad independente: ciclo de produção em três camadas",
+  "date": "2026-11-18",
+  "status": "reviewed_no_open_findings",
+  "scope": [
+    "prototype/index.html",
+    "prototype/app.js",
+    "prototype/styles.css",
+    "docs/ESPECIFICACAO.md",
+    "docs/processo/ARQUITETURA.md"
+  ],
+  "method": [
+    "Leitura adversarial sem editar produto ou fonte do processo.",
+    "Navegação independente em Google Chrome headless via Playwright, contexto novo, desktop 1440x1000 e mobile 390x844.",
+    "Cliques de cartões e ações, expansão de evidências, confirmações/recibos, cancelamento, histórico, refresh, filtros e perfil leitor.",
+    "Inspeção visual da captura mobile. Asserções de texto normalizadas após distinguir conteúdo recolhido e títulos em maiúsculas."
+  ],
+  "source_sha256": {
+    "prototype/index.html": "bdee83ededd1ba73bf9f87c0b31d9f647d29a6d92f1a637b21a5c68aea1e8a9f",
+    "prototype/app.js": "364dd6adeb13c90616323362d72e5e920fd4f8bf32662c390dd81a2bd65bd6ce",
+    "prototype/styles.css": "d1dd3299d20d0a7686dceb9e9125b6fdacf52a9eddbae37f1e3fc7f5cbaf3b1b",
+    "docs/ESPECIFICACAO.md": "ffa99186412eadd0542f8261b27fd1c7603331cad65fb3802fc453ec3a631a37",
+    "docs/processo/ARQUITETURA.md": "f5c41a3cafde1a930a38305cb5f07d83cb6d79827e9b214a6cb360c81d8a7d95"
+  },
+  "summary": {
+    "checks": 43,
+    "passed": 43,
+    "failed": 0,
+    "browser_errors": 0,
+    "external_requests": 0,
+    "resolved_findings": 7,
+    "open_findings": 0
+  },
+  "findings": [
+    {
+      "lens": "adversarial",
+      "location": "prototype/app.js:gate/operationPage",
+      "trigger_condition": "Decisões agregadas sem indicar camada e autoridade.",
+      "guard_snippet": "Apresentar ponto da decisão, camada, sujeito e autoridade junto ao resultado.",
+      "potential_consequence": "Leitor pode interpretar aprovação da certificada como aprovação da derivada ou aplicação.",
+      "status": "resolved",
+      "verification": "Código corrigido e percurso correspondente conferido no navegador nesta rodada."
+    },
+    {
+      "lens": "adversarial",
+      "location": "prototype/app.js:runs/runsPage",
+      "trigger_condition": "Somente tentativas produtoras da derivada presentes no cenário anterior.",
+      "guard_snippet": "Demonstrar tentativas próprias de certificação, derivação e CI consumidor, com gatilho e entradas/saídas.",
+      "potential_consequence": "Usuário não consegue localizar em qual parte do ciclo a execução atua.",
+      "status": "resolved",
+      "verification": "Código corrigido e percurso correspondente conferido no navegador nesta rodada."
+    },
+    {
+      "lens": "adversarial",
+      "location": "prototype/app.js:evidence/lineage",
+      "trigger_condition": "Artefato certificado sem pai era apresentado como origem não aplicável.",
+      "guard_snippet": "Identificar origem externa, aquisição e digest de entrada; ausência de registro local não apaga upstream.",
+      "potential_consequence": "A transformação de origem para certificada desaparece da cadeia.",
+      "status": "resolved",
+      "verification": "Código corrigido e percurso correspondente conferido no navegador nesta rodada."
+    },
+    {
+      "lens": "adversarial",
+      "location": "prototype/app.js:actionContext/imagePage",
+      "trigger_condition": "Atualização somente da derivada sem contexto explícito do ciclo.",
+      "guard_snippet": "Expor vínculos distintos da certificação/derivação e reexecução do CI consumidor com limites na confirmação e recibo.",
+      "potential_consequence": "Pedido pode ser entendido como propagação automática entre todas as camadas.",
+      "status": "resolved",
+      "verification": "Código corrigido e percurso correspondente conferido no navegador nesta rodada."
+    },
+    {
+      "lens": "adversarial",
+      "location": "prototype/app.js:lineage",
+      "trigger_condition": "Seleção de um único filho aprovado omitia candidata bloqueada do mesmo pai.",
+      "guard_snippet": "Enumerar todos os filhos observados e preservar decisão e digest de cada um.",
+      "potential_consequence": "Mapa de impacto omite justamente o ramo parado nos controles.",
+      "status": "resolved",
+      "verification": "Código corrigido e percurso correspondente conferido no navegador nesta rodada."
+    },
+    {
+      "lens": "adversarial",
+      "location": "prototype/app.js:imagePage",
+      "trigger_condition": "Cartão da família mostrava receita da derivada em ficha de certificada/aplicação.",
+      "guard_snippet": "Usar receita da tentativa produtora do artefato selecionado.",
+      "potential_consequence": "Operador recebe instruções conflitantes sobre entrada permitida.",
+      "status": "resolved",
+      "verification": "Código corrigido e percurso correspondente conferido no navegador nesta rodada."
+    },
+    {
+      "lens": "adversarial",
+      "location": "prototype/app.js:scanEvidence",
+      "trigger_condition": "Cenário atualizado inicialmente ainda demonstrava scans só da derivada.",
+      "guard_snippet": "Adicionar scan sintético próprio da certificada com sujeito e tentativa, sem deduzir scan de aprovação.",
+      "potential_consequence": "Aceite de cobertura das duas bases ficava sem demonstração.",
+      "status": "resolved",
+      "verification": "Código corrigido e percurso correspondente conferido no navegador nesta rodada."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Operação apresenta três camadas",
+      "pass": true
+    },
+    {
+      "name": "Lista pelo cartão certification",
+      "pass": true
+    },
+    {
+      "name": "Lista pelo cartão derivation",
+      "pass": true
+    },
+    {
+      "name": "Lista pelo cartão application",
+      "pass": true
+    },
+    {
+      "name": "Tentativa contextualizada run-801",
+      "pass": true
+    },
+    {
+      "name": "Reexecução confirma entrada e camada run-801",
+      "pass": true
+    },
+    {
+      "name": "Recibo conserva tentativa run-801",
+      "pass": true
+    },
+    {
+      "name": "Tentativa contextualizada run-842",
+      "pass": true
+    },
+    {
+      "name": "Reexecução confirma entrada e camada run-842",
+      "pass": true
+    },
+    {
+      "name": "Recibo conserva tentativa run-842",
+      "pass": true
+    },
+    {
+      "name": "Tentativa contextualizada run-601",
+      "pass": true
+    },
+    {
+      "name": "Reexecução confirma entrada e camada run-601",
+      "pass": true
+    },
+    {
+      "name": "Recibo conserva tentativa run-601",
+      "pass": true
+    },
+    {
+      "name": "Origem externa anterior à certificação",
+      "pass": true
+    },
+    {
+      "name": "Certificada expõe ambos filhos",
+      "pass": true
+    },
+    {
+      "name": "Scan próprio da certificada",
+      "pass": true
+    },
+    {
+      "name": "Receita da certificada não é derivada",
+      "pass": true
+    },
+    {
+      "name": "Atualização certificada vincula produtor correto",
+      "pass": true
+    },
+    {
+      "name": "Bloqueio apenas da derivação",
+      "pass": true
+    },
+    {
+      "name": "Atualização derivada preserva limite",
+      "pass": true
+    },
+    {
+      "name": "Pedido não aprova gate",
+      "pass": true
+    },
+    {
+      "name": "Aplicação tem controles próprios desconhecidos",
+      "pass": true
+    },
+    {
+      "name": "Aplicação sem ação de atualização da base ou avaliação inventada",
+      "pass": true
+    },
+    {
+      "name": "Retorno mantém filtro e camada",
+      "pass": true
+    },
+    {
+      "name": "Sem aplicação observada não vira ausência comprovada",
+      "pass": true
+    },
+    {
+      "name": "Coletas não criam runs produtores",
+      "pass": true
+    },
+    {
+      "name": "Quatro pedidos locais",
+      "pass": true
+    },
+    {
+      "name": "Refresh conserva quatro pedidos",
+      "pass": true
+    },
+    {
+      "name": "Leitor sem escrita nas novas ações",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow operation",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow runs?role=all&status=all&search=",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow image/cert-ubi9",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow image/java21-18",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow run/run-601",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow requests",
+      "pass": true
+    },
+    {
+      "name": "Sem erro JavaScript",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Sem requisições externas",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Consumo antigo não comprova atual",
+      "pass": true
+    },
+    {
+      "name": "Histórico volta à camada filtrada",
+      "pass": true
+    },
+    {
+      "name": "Avaliação conserva autoridade sem aprovar",
+      "pass": true
+    },
+    {
+      "name": "Recibo avaliação conserva alvo",
+      "pass": true
+    },
+    {
+      "name": "Reconciliação limita efeito aos dados",
+      "pass": true
+    },
+    {
+      "name": "Cancelar não registra pedido",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Demonstração local com seis tentativas e seis artefatos sintéticos em uma plataforma; não prova cobertura da matrix nem execução corporativa.",
+    "Pedidos terminam em recibo local e não avançam CI, decisão, publicação ou implantação. A automação existente é representada por processos, gatilhos e vínculos; integração continua futura.",
+    "A modalidade de aprovação real da derivada continua explicitamente a conciliar. Fontes internas foram consultadas somente como referência e não são reproduzidas neste relatório.",
+    "Evidências desconhecidas permanecem desconhecidas; esta revisão não valida scanners, assinatura, autenticação, políticas ou autorização de produção.",
+    "Não houve nova auditoria das áreas do leitor documental fora da alteração de ciclo."
+  ],
+  "final_status_review": {
+    "scope": "docs/ESPECIFICACAO.md: AP-01–18 e P-01/P-02/P-04",
+    "result": "consistent",
+    "evidence": "40 verificações de ciclo, 56 de protótipo e 29 de consolidação registradas sem falhas; 43 verificações independentes desta revisão. Validação local permanece separada de aceite do responsável e integração futura.",
+    "browser_rerun": "Não necessário: hashes dos três arquivos do protótipo e da referência canônica permanecem iguais aos auditados."
+  }
+}

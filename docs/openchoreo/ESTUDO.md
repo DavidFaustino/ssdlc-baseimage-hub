@@ -176,10 +176,12 @@ O Hub é a autoridade de seus pedidos, chaves idempotentes, vínculos configurad
 | Registro proposto | Identidade e conteúdo mínimo | Fonte ou autoridade |
 |---|---|---|
 | Família e artefato | Camada, responsável, registry/repositório, digest/plataforma, alias observado e receita. | Configuração autorizada, registry e build. |
-| Execução e tentativa | Repositório, workflow, ref/commit, run ID, attempt, jobs e resultados. | GitHub Actions. |
-| Decisão de gate | Artefato avaliado, decisão, política/revisão, responsável e evidência. | Controle/autoridade existente; não inferir do CI verde. |
+| Execução e tentativa | Repositório/workflow, camada, tipo de processo/gatilho, ref/commit, run ID/attempt, etapas e entradas/saídas por digest/plataforma. | Executor da camada; não presumir que toda tentativa pertence à derivada. |
+| Decisão de gate | Identidade escopada pela fonte, camada/etapa, sujeito digest/plataforma, decisão, política/revisão, autoridade e evidência. | Controle existente; não herdar aprovação do pai nem inventar gate para um resultado do CI. |
 | Publicação e consumo | Destino/digest publicado; pai usado no build; aplicação/ambiente/digest observado. | Registry, proveniência de build e runtime, respectivamente. |
 | Pedido e evidência | Ator, operação, alvo, motivo, idempotência, estado; produtor, subject, URI/hash, retenção e acesso. | Hub registra o pedido; produtor sustenta o conteúdo da evidência. |
+
+A [especificação de produto](../index.html) detalha `lifecycle_layer`, tipo/gatilho, etapa/autoridade, sujeito do gate e entradas/saídas. É um refinamento do contrato do Hub, não uma nova versão do [processo canônico](../processo/ARQUITETURA.md). O cenário deve demonstrar tentativas próprias de certificação, derivação e aplicação; scans das duas bases permanecem distintos dos controles contratuais da aplicação. A modalidade de aprovação da derivada continua a conciliar nas fontes. Coleta e reauditoria não são rebuild por inferência; publicar um pai não atualiza automaticamente filhos ou consumidores.
 
 ### API de domínio ilustrativa — não é API oficial OpenChoreo
 
@@ -215,7 +217,7 @@ API/worker precisam de logs correlacionados por pedido, run, tentativa e digest;
 
 ## 5. Um piloto de integração antes de ampliar
 
-O primeiro recorte deve usar **uma família de base já existente, uma derivada, uma aplicação consumidora e duas execuções representativas: sucesso e bloqueio**. Primeiro fechar consulta real; depois uma ação permitida. Isso comprova o valor do cliente escolhido e do domínio sem depender de construir uma base Distroless nova. O piloto Distroless continua separado: ele prova receitas, correções e propagação até Quarkus/Angular; o piloto de integração do Hub prova administração, autorização e retorno da execução. ([Especificação Distroless](../piloto-distroless/ESPECIFICACAO.md), [Plano técnico Distroless](../piloto-distroless/PLANO.md))
+O primeiro recorte deve usar **uma família de base já existente, uma derivada, uma aplicação consumidora e ao menos uma tentativa por camada (certificação, derivação e aplicação), incluindo sucesso e bloqueio**. Primeiro fechar consulta real; depois uma ação permitida. Isso comprova o valor do cliente escolhido e do domínio sem depender de construir uma base Distroless nova. O piloto Distroless continua separado: ele prova receitas, correções e propagação até Quarkus/Angular; o piloto de integração do Hub prova administração, autorização e retorno da execução. ([Especificação Distroless](../piloto-distroless/ESPECIFICACAO.md), [Plano técnico Distroless](../piloto-distroless/PLANO.md))
 
 A tabela abaixo é a fonte do planejamento de integração deste estudo; a especificação ligada na seção 7 detalha requisitos e tarefas de produto com rastreabilidade para estes IDs; o diagrama de fases resume essas dependências, sem substituí-las. Os IDs são referências estáveis, não uma ordenação numérica de execução: O1.1 define o contrato antes da hospedagem O1.4, e O4.3 precede a entrega O4.2. **Todas as tarefas de implementação estão propostas e não executadas.** A data do estudo não é prazo de entrega. Segurança, persistência e recuperação entram antes da primeira ação; a fase operacional amplia e prova esses controles.
 
@@ -227,7 +229,7 @@ A tabela abaixo é a fonte do planejamento de integração deste estudo; a espec
 | O0.4 | Definir identidade, hospedagem, navegação e manutenção da UI própria (B). | Proposta condicional | O0.3; responsáveis de identidade e operação | Provedor/fluxo de login, sessão, callback, entrada API, design/acessibilidade, build/release e custo de manutenção definidos. Não bloqueia A/C. | UI própria |
 | O1.1 | Criar contrato API/dados e autorização por recurso. | Proposta | O0.2; O0.3 | Schemas/exemplos, IDs próprios e testes negativos; contratos não dependem de tipos internos do portal. | Ambas |
 | O1.4 | Preparar hospedagem do domínio, persistência e confiança da identidade. | Proposta | O0.3; O1.1; O0.1 em C; O0.4 em B | A/B: release, dados/secrets e endpoint de eventos independentes da interface. C: plugin backend e tarefas duráveis. Nas três: credencial válida/expirada/forjada, audiência errada e escopo indevido testados; responsáveis e recuperação definidos. | Ambas |
-| O1.2 | Implementar ingestão de leitura e projeção de imagem/run/evidência. | Proposta | O1.4; O1.1 | Duas execuções reais ligadas aos digests; ausência/frescor visíveis. | Ambas |
+| O1.2 | Implementar ingestão de leitura e projeção de imagem/run/evidência. | Proposta | O1.4; O1.1 | Tentativas reais das três camadas ligadas a entradas/saídas por digest; decisões com camada/etapa/autoridade/sujeito e ausência/frescor visíveis. | Ambas |
 | O1.3 | Montar Operação, Imagens, Execuções e Pedidos no cliente escolhido. | Proposta | O1.4; O1.2; O0.1 em A/C; O0.4 em B | Painel, ficha e evidência mostram mesma tentativa; keyboard/mobile e deep links funcionam. | Ambas |
 | O2.1 | Implementar pedido durável, auditoria, outbox e correlação. | Proposta | O1.4; O1.1; vínculo autorizado O0.2 | Pedido/auditoria/outbox atômicos; inbox durável; concorrência, queda após persistência e após envio testadas antes de habilitar a ação; timeout reconciliado ou explicitamente indeterminado, sem reenvio cego; negar acesso não aciona CI. | Ambas |
 | O2.2 | Fechar uma ação permitida e seu acompanhamento no cliente escolhido. | Proposta | O1.3; O2.1 | Pedido, aceite externo, tentativa e resultado distinguíveis; reexecução não promete atualização. | Ambas |

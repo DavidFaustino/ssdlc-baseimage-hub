@@ -342,13 +342,13 @@
 </tr>
 <tr>
 <td>Execução e tentativa</td>
-<td>Repositório, workflow, ref/commit, run ID, attempt, jobs e resultados.</td>
-<td>GitHub Actions.</td>
+<td>Repositório/workflow, camada, tipo de processo/gatilho, ref/commit, run ID/attempt, etapas e entradas/saídas por digest/plataforma.</td>
+<td>Executor da camada; não presumir que toda tentativa pertence à derivada.</td>
 </tr>
 <tr>
 <td>Decisão de gate</td>
-<td>Artefato avaliado, decisão, política/revisão, responsável e evidência.</td>
-<td>Controle/autoridade existente; não inferir do CI verde.</td>
+<td>Identidade escopada pela fonte, camada/etapa, sujeito digest/plataforma, decisão, política/revisão, autoridade e evidência.</td>
+<td>Controle existente; não herdar aprovação do pai nem inventar gate para um resultado do CI.</td>
 </tr>
 <tr>
 <td>Publicação e consumo</td>
@@ -361,6 +361,7 @@
 <td>Hub registra o pedido; produtor sustenta o conteúdo da evidência.</td>
 </tr>
 </tbody></table>
+<p>A <a href="../index.html">especificação de produto</a> detalha <code>lifecycle_layer</code>, tipo/gatilho, etapa/autoridade, sujeito do gate e entradas/saídas. É um refinamento do contrato do Hub, não uma nova versão do <a href="../processo/ARQUITETURA.md">processo canônico</a>. O cenário deve demonstrar tentativas próprias de certificação, derivação e aplicação; scans das duas bases permanecem distintos dos controles contratuais da aplicação. A modalidade de aprovação da derivada continua a conciliar nas fontes. Coleta e reauditoria não são rebuild por inferência; publicar um pai não atualiza automaticamente filhos ou consumidores.</p>
 <h3>API de domínio ilustrativa — não é API oficial OpenChoreo</h3>
 <table>
 <thead>
@@ -432,7 +433,7 @@
 <p>API/worker precisam de logs correlacionados por pedido, run, tentativa e digest; métricas de idade da fonte, atraso de reconciliação, pedidos pendentes e erros externos; health/readiness; credenciais rotacionáveis; backup e restauração testados. Definir responsáveis, retenção e objetivos de recuperação na instalação. Nas três configurações, indisponibilidade do Hub ou da interface não interrompe builds já iniciados no Actions. Em A/B, retirar a interface não deve parar a ingestão e a reconciliação do serviço; credenciais de máquina, endpoint de eventos e processamento não dependem da sessão do usuário. Em C, indisponibilidade do backend do portal suspende essas funções: a retomada exige reconciliação e reentrega controlada, com lacunas explicitadas quando a fonte não permite recuperação. Não se promete continuidade durante essa interrupção. Reinício retoma intenções pendentes e reconcilia envios incertos antes de qualquer repetição. Nas configurações com OpenChoreo (A/C), o upgrade do portal exige build e testes de compatibilidade do plugin. Na UI própria (B), testar build, release/rollback, sessão e compatibilidade do cliente com a API. Nas duas formas de interface, o contrato versionado com o serviço permite implantação e rollback coordenados.</p>
 </article>
 <article class="page" id="p5" hidden><h2>5. Um piloto de integração antes de ampliar</h2>
-<p>O primeiro recorte deve usar <strong>uma família de base já existente, uma derivada, uma aplicação consumidora e duas execuções representativas: sucesso e bloqueio</strong>. Primeiro fechar consulta real; depois uma ação permitida. Isso comprova o valor do cliente escolhido e do domínio sem depender de construir uma base Distroless nova. O piloto Distroless continua separado: ele prova receitas, correções e propagação até Quarkus/Angular; o piloto de integração do Hub prova administração, autorização e retorno da execução. (<a href="../piloto-distroless/ESPECIFICACAO.md">Especificação Distroless</a>, <a href="../piloto-distroless/PLANO.md">Plano técnico Distroless</a>)</p>
+<p>O primeiro recorte deve usar <strong>uma família de base já existente, uma derivada, uma aplicação consumidora e ao menos uma tentativa por camada (certificação, derivação e aplicação), incluindo sucesso e bloqueio</strong>. Primeiro fechar consulta real; depois uma ação permitida. Isso comprova o valor do cliente escolhido e do domínio sem depender de construir uma base Distroless nova. O piloto Distroless continua separado: ele prova receitas, correções e propagação até Quarkus/Angular; o piloto de integração do Hub prova administração, autorização e retorno da execução. (<a href="../piloto-distroless/ESPECIFICACAO.md">Especificação Distroless</a>, <a href="../piloto-distroless/PLANO.md">Plano técnico Distroless</a>)</p>
 <p>A tabela abaixo é a fonte do planejamento de integração deste estudo; a especificação ligada na seção 7 detalha requisitos e tarefas de produto com rastreabilidade para estes IDs; o diagrama de fases resume essas dependências, sem substituí-las. Os IDs são referências estáveis, não uma ordenação numérica de execução: O1.1 define o contrato antes da hospedagem O1.4, e O4.3 precede a entrega O4.2. <strong>Todas as tarefas de implementação estão propostas e não executadas.</strong> A data do estudo não é prazo de entrega. Segurança, persistência e recuperação entram antes da primeira ação; a fase operacional amplia e prova esses controles.</p>
 <table>
 <thead>
@@ -498,7 +499,7 @@
 <td>Implementar ingestão de leitura e projeção de imagem/run/evidência.</td>
 <td>Proposta</td>
 <td>O1.4; O1.1</td>
-<td>Duas execuções reais ligadas aos digests; ausência/frescor visíveis.</td>
+<td>Tentativas reais das três camadas ligadas a entradas/saídas por digest; decisões com camada/etapa/autoridade/sujeito e ausência/frescor visíveis.</td>
 <td>Ambas</td>
 </tr>
 <tr>

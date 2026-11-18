@@ -22,12 +22,12 @@ check('Cobertura abre mesma ficha com digest',(await p.locator('#consumers').inn
 await go('operation','Operação');await p.locator('#family').selectOption('distroless');
 check('Família sem coleta não vira zero uso',(await coverage.innerText()).includes('Cobertura desconhecida')&&await coverage.locator('.row').count()===0);
 await go('runs','Execuções');
-check('Rotinas respeitam família',await p.locator('.routine-card').count()===3&&!(await p.locator('#routine-context').innerText()).includes('build-base-java.yml'));
+check('Rotinas respeitam família',await p.locator('.routine-card').count()===4&&!(await p.locator('#routine-context').innerText()).includes('build-base-java.yml'));
 await p.locator('#family').selectOption('all');
-check('Quatro contextos, apenas três runs',await p.locator('.routine-card').count()===4&&await p.locator('tbody tr').count()===3);
-check('Coleta sem run explícita',await p.getByText('Rotina não identificada · sem run de coleta disponível',{exact:true}).count()===2);
-check('Previsão desconhecida não inventa agenda',await p.locator('.routine-card dd').filter({hasText:'Não informada'}).count()===4);
-check('Histórico limitado à fonte',/2 execução\(ões\) neste cenário/.test(await p.locator('#routine-context').innerText()));
+check('Cinco produtores e duas fontes, seis tentativas',await p.locator('.routine-card').count()===7&&await p.locator('[data-runs-table] tbody tr').count()===6);
+check('Coleta sem run explícita',await p.getByText('Não identificada · sem run de coleta',{exact:true}).count()===2);
+check('Previsão desconhecida não inventa agenda',await p.locator('[data-producer-layer] dd').filter({hasText:'Horário não informado'}).count()===5&&await p.locator('[data-observer-source] dd').filter({hasText:'Não informada'}).count()===2);
+check('Histórico limitado à fonte',/2 tentativa\(s\) observada\(s\)/.test(await p.locator('#routine-context').innerText()));
 for (const [id,expected] of [['java21-18',['1','1','1']],['java21-17',['0','0','0']],['node22-08',['Não avaliado','Não avaliado','Não avaliado']]]) {
  await p.goto(url+'#/image/'+id);await p.waitForFunction(id=>document.querySelector('#page')?.textContent.includes(id==='node22-08'?'platform/node22':id==='java21-18'?'2026.11.18-rc1':'2026.11.17'),id);
  await p.locator('#security-evidence').waitFor();check('Scan por artefato '+id,JSON.stringify(await p.locator('.scan-metrics dd').allTextContents())===JSON.stringify(expected));
