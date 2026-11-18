@@ -1,19 +1,25 @@
 # Comece no trabalho
 
-Este é o ponto de partida após baixar o repositório. Primeiro entenda o produto e escolha qual trabalho vai executar; não é necessário reproduzir toda a pesquisa anterior.
+Este é o ponto de partida para obter os arquivos e usar o projeto no trabalho. Primeiro entenda o produto e escolha qual trabalho vai executar; não é necessário reproduzir toda a pesquisa anterior.
 
-## 1. Baixe esta versão
+## 1. Obtenha os arquivos no trabalho
+
+**Se você consegue ler e copiar o Raw, mas clone e ZIP são bloqueados:** siga [Copiar e reconstruir por texto](transferencia/README.md). Você copia apenas `restaurar.py` e `pacote.json`, salva os dois arquivos e executa o script local. Ele cria automaticamente as pastas, preserva os bytes e verifica os hashes, sem acesso à internet. Também há partes menores se a cópia do JSON completo for truncada.
+
+Depois da reconstrução, entre na pasta `base-image-hub` e siga a etapa 2 abaixo. Não é necessário Git para esse caminho. Python 3.10 ou superior é necessário apenas para reconstruir os arquivos; a leitura dos HTMLs não exige Node.
+
+Se clone ou ZIP forem permitidos em outro ambiente, a mesma versão está na branch `feat/base-image-hub-produto-20261118`:
 
 ```sh
 git clone --branch feat/base-image-hub-produto-20261118 --single-branch https://github.com/DavidFaustino/ssdlc-baseimage-hub.git
 cd ssdlc-baseimage-hub
 ```
 
-Se usar **Code → Download ZIP** no GitHub, selecione antes a branch `feat/base-image-hub-produto-20261118` e extraia o arquivo inteiro. Preserve a estrutura de pastas.
+No GitHub, **Code → Download ZIP** também exige selecionar antes essa branch e extrair o arquivo inteiro. Os três caminhos entregam o mesmo conteúdo necessário, com capturas opcionais omitidas apenas no perfil de transferência por texto.
 
 ## 2. Entenda o produto
 
-Abra [docs/index.html](docs/index.html) no navegador. O GitHub exibe o código HTML: a leitura navegável é feita depois de baixar. Não exige instalação para abrir.
+Abra [docs/index.html](docs/index.html) no navegador. O GitHub exibe o código HTML: a leitura navegável é feita depois de reconstruir ou obter os arquivos localmente. Não exige instalação para abrir.
 
 1. Em **Produto**, leia “Comece aqui”, objetivo, telas e requisitos.
 2. Escolha **OpenChoreo** (primeira linha) ou **UI própria** (alternativa). A seleção acompanha documentação, arquitetura, busca e tarefas no mesmo index; o conteúdo comum é compartilhado.

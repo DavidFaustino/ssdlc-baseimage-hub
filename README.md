@@ -12,7 +12,9 @@
 
 O [índice documental](docs/README.md) detalha essas entradas. O código da POC permanece em [poc/deteccao-e-correcao](poc/deteccao-e-correcao/README.md), com scripts, fixtures e evidências preservados.
 
-## Abrir após baixar
+## Obter e abrir no trabalho
+
+Se o trabalho permite copiar Raw mas bloqueia clone/ZIP, use [a transferência por texto](transferencia/README.md): copie dois arquivos e deixe o script local reconstruir as pastas.
 
 Abra `docs/index.html` no navegador para ler a documentação. Escolha **OpenChoreo** ou **UI própria** e navegue pelas seis áreas. Ambas usam o mesmo backend de domínio como direção principal; a alternativa de domínio no backend do portal permanece condicionada à adoção do portal e rejeição do serviço separado.
 
