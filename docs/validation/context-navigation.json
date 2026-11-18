@@ -1,0 +1,222 @@
+{
+  "checks": [
+    {
+      "name": "own salvo na URL",
+      "pass": true
+    },
+    {
+      "name": "own persiste após reload",
+      "pass": true
+    },
+    {
+      "name": "own mantém contexto em 01-produto",
+      "pass": true
+    },
+    {
+      "name": "own mantém contexto em 02-arquitetura",
+      "pass": true
+    },
+    {
+      "name": "own mantém contexto em 03-jornadas",
+      "pass": true
+    },
+    {
+      "name": "own mantém contexto em 04-contratos",
+      "pass": true
+    },
+    {
+      "name": "own mantém contexto em 05-validacao",
+      "pass": true
+    },
+    {
+      "name": "own mantém contexto em 06-acompanhamento",
+      "pass": true
+    },
+    {
+      "name": "own tarefas aplicáveis",
+      "pass": true
+    },
+    {
+      "name": "own contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "own contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "own contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "own contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "own contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "own contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "own fonte da tarefa no mesmo index",
+      "pass": true
+    },
+    {
+      "name": "own diagrama inicial correto",
+      "pass": true
+    },
+    {
+      "name": "own apenas diagramas aplicáveis",
+      "pass": true
+    },
+    {
+      "name": "own estudo incorporado completo",
+      "pass": true
+    },
+    {
+      "name": "own guia próprio contextual",
+      "pass": true
+    },
+    {
+      "name": "own busca abre estudo dentro do leitor",
+      "pass": true
+    },
+    {
+      "name": "own mobile sem overflow",
+      "pass": true
+    },
+    {
+      "name": "portal salvo na URL",
+      "pass": true
+    },
+    {
+      "name": "portal persiste após reload",
+      "pass": true
+    },
+    {
+      "name": "portal mantém contexto em 01-produto",
+      "pass": true
+    },
+    {
+      "name": "portal mantém contexto em 02-arquitetura",
+      "pass": true
+    },
+    {
+      "name": "portal mantém contexto em 03-jornadas",
+      "pass": true
+    },
+    {
+      "name": "portal mantém contexto em 04-contratos",
+      "pass": true
+    },
+    {
+      "name": "portal mantém contexto em 05-validacao",
+      "pass": true
+    },
+    {
+      "name": "portal mantém contexto em 06-acompanhamento",
+      "pass": true
+    },
+    {
+      "name": "portal tarefas aplicáveis",
+      "pass": true
+    },
+    {
+      "name": "portal contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "portal contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "portal contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "portal contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "portal contagem de estado",
+      "pass": true
+    },
+    {
+      "name": "portal fonte da tarefa no mesmo index",
+      "pass": true
+    },
+    {
+      "name": "portal diagrama inicial correto",
+      "pass": true
+    },
+    {
+      "name": "portal apenas diagramas aplicáveis",
+      "pass": true
+    },
+    {
+      "name": "portal estudo incorporado completo",
+      "pass": true
+    },
+    {
+      "name": "portal guia próprio contextual",
+      "pass": true
+    },
+    {
+      "name": "portal busca abre estudo dentro do leitor",
+      "pass": true
+    },
+    {
+      "name": "portal mobile sem overflow",
+      "pass": true
+    },
+    {
+      "name": "Link direto seleciona contexto compatível",
+      "pass": true
+    },
+    {
+      "name": "Troca em detalhe incompatível volta ao acompanhamento",
+      "pass": true
+    },
+    {
+      "name": "Busca exclui tarefa da outra opção",
+      "pass": true
+    },
+    {
+      "name": "own camadas do cliente coerentes",
+      "pass": true
+    },
+    {
+      "name": "own busca respeita seção exclusiva",
+      "pass": true
+    },
+    {
+      "name": "portal camadas do cliente coerentes",
+      "pass": true
+    },
+    {
+      "name": "portal busca respeita seção exclusiva",
+      "pass": true
+    },
+    {
+      "name": "Histórico restaura visão da URL",
+      "pass": true
+    },
+    {
+      "name": "Avançar restaura contexto próprio",
+      "pass": true
+    },
+    {
+      "name": "Nenhuma navegação para outro HTML",
+      "pass": true
+    },
+    {
+      "name": "Sem erros JS",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "outside": []
+}

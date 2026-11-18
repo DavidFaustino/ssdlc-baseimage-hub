@@ -1,0 +1,63 @@
+{
+  "branch": "feat/base-image-hub-produto-20261118",
+  "base_branch": "docs/base-image-hub-milestone-20261110",
+  "base_commit": "5d97d710d1322123754c6ff342df580376ed5779",
+  "entry": "COMECE-NO-TRABALHO.md",
+  "documentation": "docs/index.html",
+  "prototype": "prototype/index.html",
+  "portability": {
+    "private_paths_removed": true,
+    "staged_text_scan_issues": [],
+    "historical_snapshot": "partial, explicitly labeled; missing links mapped to pinned public references or described as unavailable",
+    "runtime": "HTML available without installation; regeneration requires Node >=20 and npm",
+    "dependencies": "public npm registry, lockfile; browser via Playwright or HUB_CHROME_PATH"
+  },
+  "poc": {
+    "unchanged_from_base": true,
+    "base_tree": "e0f5846e95c743e6a7cd7337aae4493ae776acf8",
+    "unit_tests_passed": 18,
+    "evidence_hashes_passed": 55
+  },
+  "validation": {
+    "study": {
+      "passed": 41,
+      "total": 41
+    },
+    "reader": {
+      "passed": 50,
+      "total": 50
+    },
+    "prototype": {
+      "passed": 56,
+      "total": 56
+    },
+    "consolidation": {
+      "passed": 29,
+      "total": 29
+    },
+    "source_projection": {
+      "passed": 4,
+      "total": 4
+    },
+    "contexts": {
+      "passed": 54,
+      "total": 54
+    }
+  },
+  "limits": [
+    "synthetic UI, no corporate CI dispatch",
+    "API and identity integrations remain proposed",
+    "Distroless pilot remains specified, not end-to-end implemented",
+    "full historical 44-case replay still lacks original captures"
+  ],
+  "archive_validation": {
+    "method": "git archive of selected index tree, extracted to a different directory; fresh npm ci from public lockfile; full build and checks; POC unit tests and evidence checks",
+    "selected_index_tree": "e03235eba30468f25817e676b93bdb489a56b2e6",
+    "status": "passed",
+    "ui_and_docs_checks": 234,
+    "local_links_checked": 184,
+    "poc_unit_tests": 18,
+    "poc_evidence_hashes": 55,
+    "notes": "Local temporary locations are not dependencies and are intentionally omitted."
+  }
+}

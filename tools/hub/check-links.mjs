@@ -1,0 +1,7 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const files=['README.md','COMECE-NO-TRABALHO.md','docs/README.md','docs/index.html','docs/ESPECIFICACAO.md','docs/openchoreo/index.html','docs/openchoreo/ESTUDO.md','prototype/index.html'];const issues=[];let count=0;
+for(const file of files){const p=path.join(root,file),s=await fs.readFile(p,'utf8');const refs=file.endsWith('.html')?[...s.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(m=>m[1]):[...s.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)].map(m=>m[1]);
+for(let ref of refs){ref=ref.replace(/&amp;/g,'&').replace(/^<|>$/g,'');if(/^(?:https?:|mailto:|data:|javascript:|\/\/)/.test(ref)||ref.startsWith('#/'))continue;const [route,fragment]=ref.split('#');const target=route?path.resolve(path.dirname(p),decodeURIComponent(route)):p;count++;let content;try{content=await fs.readFile(target,'utf8')}catch{issues.push({file,ref,reason:'missing file'});continue}if(fragment&&target.endsWith('.html')&&!new RegExp('\\b(?:id|data-area-nav)=["\']'+decodeURIComponent(fragment).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'["\']').test(content)){issues.push({file,ref,reason:'missing anchor'})}}
+}
+const result={local_links:count,issues};await fs.writeFile(path.join(root,'docs/validation/links-verification.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));if(issues.length)process.exitCode=1;

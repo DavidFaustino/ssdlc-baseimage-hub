@@ -1,0 +1,123 @@
+{
+  "checks": [
+    {
+      "name": "Identidade aprovada: barra vermelha",
+      "pass": true
+    },
+    {
+      "name": "Identidade aprovada: sidebar branca",
+      "pass": true
+    },
+    {
+      "name": "Sem menus duplicados",
+      "pass": true
+    },
+    {
+      "name": "Produção e homologação são consumo",
+      "pass": true
+    },
+    {
+      "name": "Observação de produção desatualizada",
+      "pass": true
+    },
+    {
+      "name": "Runtime homologação desconhecido",
+      "pass": true
+    },
+    {
+      "name": "Cobertura abre mesma ficha com digest",
+      "pass": true
+    },
+    {
+      "name": "Família sem coleta não vira zero uso",
+      "pass": true
+    },
+    {
+      "name": "Rotinas respeitam família",
+      "pass": true
+    },
+    {
+      "name": "Quatro contextos, apenas três runs",
+      "pass": true
+    },
+    {
+      "name": "Coleta sem run explícita",
+      "pass": true
+    },
+    {
+      "name": "Previsão desconhecida não inventa agenda",
+      "pass": true
+    },
+    {
+      "name": "Histórico limitado à fonte",
+      "pass": true
+    },
+    {
+      "name": "Scan por artefato java21-18",
+      "pass": true
+    },
+    {
+      "name": "Controles sem evidência explícitos java21-18",
+      "pass": true
+    },
+    {
+      "name": "Scan por artefato java21-17",
+      "pass": true
+    },
+    {
+      "name": "Controles sem evidência explícitos java21-17",
+      "pass": true
+    },
+    {
+      "name": "Scan por artefato node22-08",
+      "pass": true
+    },
+    {
+      "name": "Controles sem evidência explícitos node22-08",
+      "pass": true
+    },
+    {
+      "name": "Contexto arquitetura abre galeria local",
+      "pass": true
+    },
+    {
+      "name": "Roadmap abre plano real do material",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow operation",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow images",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow runs",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow requests",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow image/java21-18",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow image/node22-08",
+      "pass": true
+    },
+    {
+      "name": "Sem erros JS",
+      "pass": true
+    },
+    {
+      "name": "Sem chamadas externas",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "scope": "UI consolidada contra main; dados sintéticos, não valida backend."
+}

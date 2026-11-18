@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "lens": "adversarial",
+    "location": "§4 Dados",
+    "trigger_condition": "Banco inteiro descrito como projeção",
+    "guard_snippet": "Separar pedidos/auditoria autoritativos das projeções externas",
+    "potential_consequence": "Perda de histórico ao reconstruir dados",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 2,
+    "lens": "adversarial",
+    "location": "§3–4 Disponibilidade",
+    "trigger_condition": "Garantia de continuidade sem escopo de hospedagem",
+    "guard_snippet": "Distinguir continuidade independente de parada e recuperação no portal",
+    "potential_consequence": "Promessa incompatível com a alternativa",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 3,
+    "lens": "adversarial",
+    "location": "Diagrama 2",
+    "trigger_condition": "BFF opcional desenhado como única solução",
+    "guard_snippet": "Identificar variante com BFF e acesso direto condicionado ao contrato seguro",
+    "potential_consequence": "Componente opcional interpretado como obrigatório",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 4,
+    "lens": "adversarial",
+    "location": "§5 Fundação",
+    "trigger_condition": "Plano sem entrega explícita de hospedagem independente",
+    "guard_snippet": "Adicionar O1.4 antes de ingestão/pedidos, com aceite por opção",
+    "potential_consequence": "Backend implantado no local errado",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 5,
+    "lens": "adversarial",
+    "location": "§3 e O1.4 Identidade",
+    "trigger_condition": "Confiança entre cliente e domínio sem aceite inicial",
+    "guard_snippet": "Exigir credenciais, audiência, escopo e autoria verificados antes de ação",
+    "potential_consequence": "Dependência implícita de sessão/headers do portal",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 6,
+    "lens": "adversarial",
+    "location": "Diagramas 2 e 8",
+    "trigger_condition": "Ingresso de eventos não localizado",
+    "guard_snippet": "Mostrar receptor/inbox no domínio e disponibilidade por hospedagem",
+    "potential_consequence": "Callback ligado ao portal na opção independente",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 7,
+    "lens": "adversarial",
+    "location": "Diagrama 3",
+    "trigger_condition": "Worker sem consumo durável da intenção e persistência da correlação",
+    "guard_snippet": "Mostrar claim da outbox e registro de correlação/incerteza",
+    "potential_consequence": "Disparo em memória e duplicação na retomada",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 8,
+    "lens": "adversarial",
+    "location": "§4 e diagrama 3",
+    "trigger_condition": "Dispatch e reexecução compartilham resposta indevidamente",
+    "guard_snippet": "Separar contratos e vincular rerun à nova tentativa",
+    "potential_consequence": "Resultado ligado à tentativa errada",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 9,
+    "lens": "adversarial",
+    "location": "Diagrama 4",
+    "trigger_condition": "Reconciliação sempre termina em execução identificada",
+    "guard_snippet": "Adicionar rejeição externa e estado indeterminado",
+    "potential_consequence": "Falso sucesso ou reenvio inseguro",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 10,
+    "lens": "adversarial",
+    "location": "O2.1 e O4.1",
+    "trigger_condition": "Retomada testada somente depois da primeira ação",
+    "guard_snippet": "Testes mínimos em O2.1; campanha operacional ampliada em O4.1",
+    "potential_consequence": "Ação habilitada sem segurança de retomada",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 11,
+    "lens": "adversarial",
+    "location": "§5 e diagrama 6",
+    "trigger_condition": "Dependências ambíguas e aceite de hospedagem implícito",
+    "guard_snippet": "Listar IDs e representar decisão/fundação/portabilidade antes de ampliar",
+    "potential_consequence": "Ordens de execução contraditórias",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 12,
+    "lens": "adversarial",
+    "location": "O3.2",
+    "trigger_condition": "Ficha contextual não dependia da ficha principal",
+    "guard_snippet": "Adicionar O1.3 como dependência",
+    "potential_consequence": "Tarefa pode começar sem ficha/portal validados",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  },
+  {
+    "id": 13,
+    "lens": "adversarial",
+    "location": "Diagrama 6",
+    "trigger_condition": "O5.1 dependia visualmente de O3.2 sem exigência na tabela",
+    "guard_snippet": "Separar O3.1 e O3.2; O5.1 depende de O3.1 e piloto técnico",
+    "potential_consequence": "Bloqueio artificial da apresentação Distroless",
+    "resolution": "Aplicada ao estudo e/ou fonte dos diagramas; validação documental, não implementação."
+  }
+]

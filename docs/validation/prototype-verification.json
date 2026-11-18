@@ -1,0 +1,231 @@
+{
+  "checks": [
+    {
+      "name": "Operação inicial",
+      "pass": true
+    },
+    {
+      "name": "Quatro destinos operacionais",
+      "pass": true
+    },
+    {
+      "name": "Três escopos selecionáveis",
+      "pass": true
+    },
+    {
+      "name": "Navegação Imagens",
+      "pass": true
+    },
+    {
+      "name": "Navegação Execuções",
+      "pass": true
+    },
+    {
+      "name": "Navegação Pedidos",
+      "pass": true
+    },
+    {
+      "name": "Navegação Operação",
+      "pass": true
+    },
+    {
+      "name": "Investigar tentativa correta",
+      "pass": true
+    },
+    {
+      "name": "Digest e evidência presentes",
+      "pass": true
+    },
+    {
+      "name": "Cancelar sem pedido",
+      "pass": true
+    },
+    {
+      "name": "Foco devolvido à ação",
+      "pass": true
+    },
+    {
+      "name": "Motivo vazio não cria pedido",
+      "pass": true
+    },
+    {
+      "name": "Foco contido no diálogo 0",
+      "pass": true
+    },
+    {
+      "name": "Foco contido no diálogo 1",
+      "pass": true
+    },
+    {
+      "name": "Foco contido no diálogo 2",
+      "pass": true
+    },
+    {
+      "name": "Foco contido no diálogo 3",
+      "pass": true
+    },
+    {
+      "name": "Foco contido no diálogo 4",
+      "pass": true
+    },
+    {
+      "name": "Foco contido no diálogo 5",
+      "pass": true
+    },
+    {
+      "name": "Foco contido no diálogo 6",
+      "pass": true
+    },
+    {
+      "name": "Foco contido no diálogo 7",
+      "pass": true
+    },
+    {
+      "name": "Pedido registrado",
+      "pass": true
+    },
+    {
+      "name": "Recibo sem despacho",
+      "pass": true
+    },
+    {
+      "name": "Gate preservado",
+      "pass": true
+    },
+    {
+      "name": "Nova intenção gera novo pedido",
+      "pass": true
+    },
+    {
+      "name": "Pedido update",
+      "pass": true
+    },
+    {
+      "name": "update não aprova gate",
+      "pass": true
+    },
+    {
+      "name": "Pedido evaluate",
+      "pass": true
+    },
+    {
+      "name": "evaluate não aprova gate",
+      "pass": true
+    },
+    {
+      "name": "Pedido reconcile",
+      "pass": true
+    },
+    {
+      "name": "reconcile não aprova gate",
+      "pass": true
+    },
+    {
+      "name": "Cinco intenções registradas",
+      "pass": true
+    },
+    {
+      "name": "Lista de pedidos coerente",
+      "pass": true
+    },
+    {
+      "name": "Persistência após refresh",
+      "pass": true
+    },
+    {
+      "name": "Pedidos não criam runs",
+      "pass": true
+    },
+    {
+      "name": "Leitor não escreve",
+      "pass": true
+    },
+    {
+      "name": "Busca vazia explicada",
+      "pass": true
+    },
+    {
+      "name": "KPI remove busca incompatível",
+      "pass": true
+    },
+    {
+      "name": "Detalhe abre da busca",
+      "pass": true
+    },
+    {
+      "name": "Voltar preserva busca",
+      "pass": true
+    },
+    {
+      "name": "Fonte respeita família",
+      "pass": true
+    },
+    {
+      "name": "Cobertura UBI inclui gate desconhecido da aplicação",
+      "pass": true
+    },
+    {
+      "name": "Consumo com ambiente e desconhecido",
+      "pass": true
+    },
+    {
+      "name": "Escape cancela reset",
+      "pass": true
+    },
+    {
+      "name": "Reset confirmado",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow",
+      "pass": true
+    },
+    {
+      "name": "Ficha mobile sem overflow",
+      "pass": true
+    },
+    {
+      "name": "Diálogo mobile visível",
+      "pass": true
+    },
+    {
+      "name": "Escape não grava",
+      "pass": true
+    },
+    {
+      "name": "Navegação por teclado",
+      "pass": true
+    },
+    {
+      "name": "Estado corrompido recuperável",
+      "pass": true
+    },
+    {
+      "name": "Recuperação informa usuário",
+      "pass": true
+    },
+    {
+      "name": "Filtro corrompido não quebra",
+      "pass": true
+    },
+    {
+      "name": "JSON inválido recuperável",
+      "pass": true
+    },
+    {
+      "name": "Abre documentação",
+      "pass": true
+    },
+    {
+      "name": "Sem erros JavaScript",
+      "pass": true
+    },
+    {
+      "name": "Sem rede externa",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "limitation": "Testes do protótipo com dados sintéticos. Não validam autenticação, backend ou integração real."
+}

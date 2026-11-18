@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/DavidFaustino/ssdlc-baseimage-hub/blob/main/index.html",
+  "retrieved_on": "2026-11-18",
+  "bytes": 51738,
+  "sha256": "2efae33415264f83af23a9eecc1ff6f0ca911afba5c46a0779f4e42fd9dbda51",
+  "scope": "Read-only UI reference; mutable main branch; synthetic scenario. Visual identity approved, functionality compared to current product.",
+  "final_prototype": "prototype/index.html"
+}

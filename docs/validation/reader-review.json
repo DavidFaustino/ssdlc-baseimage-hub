@@ -1,0 +1,138 @@
+{
+  "method": "BMad Review — adversarial independente do leitor documental",
+  "date": "2026-11-18",
+  "scope": [
+    "docs/index.html",
+    "docs/reader.js",
+    "docs/reader.css",
+    "tools/hub/build-product-docs.mjs",
+    "docs/ESPECIFICACAO.md",
+    "docs/openchoreo/ESTUDO.md"
+  ],
+  "reference": "CertFlow: referência visual externa CertFlow; referência de apresentação, sem importação de domínio",
+  "status": "Revisão concluída; nenhum achado aberto no recorte verificado. Aceite visual da documentação pelo usuário permanece pendente.",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "lens": "adversarial",
+      "location": "docs/reader.js — navegação após busca",
+      "trigger_condition": "Abrir resultado, repetir a mesma busca e clicar no mesmo resultado mantinha a tela de resultados porque a hash não mudava.",
+      "guard_snippet": "Tratar clique na hash corrente explicitamente, limpar busca e reaplicar showRoute.",
+      "potential_consequence": "Resultado encontrado ficava inacessível pelo clique repetido, mantendo o usuário na busca.",
+      "status": "resolved",
+      "verification": "Reteste no Chrome: search vazio e search-results invisível após repetir busca e abrir mesmo resultado."
+    }
+  ],
+  "traceability": {
+    "source_counts": {
+      "RF": 19,
+      "UC": 8,
+      "P": 5,
+      "O": 16
+    },
+    "mapping_rows": 9,
+    "task_total": 21,
+    "task_sources": "P da especificação e O do estudo; estado, dependência e aceite derivados durante geração.",
+    "architecture": "A principal OpenChoreo + serviço independente; B UI própria + mesmo serviço; C domínio no portal apenas com portal adotado e serviço separado rejeitado.",
+    "delivery_state": "P-02 reconhece aprovação do protótipo; P-03/P-05 aguardam revisão; validação local não conclui O nem aprovação institucional."
+  },
+  "independent_browser_checks": {
+    "checks": [
+      {
+        "name": "21 tarefas totais",
+        "pass": true
+      },
+      {
+        "name": "16 integração",
+        "pass": true
+      },
+      {
+        "name": "Integração toda proposta",
+        "pass": true
+      },
+      {
+        "name": "Vazio explícito",
+        "pass": true
+      },
+      {
+        "name": "Deep link remove filtro incompatível",
+        "pass": true
+      },
+      {
+        "name": "Deep link abre detalhes",
+        "pass": true
+      },
+      {
+        "name": "Busca abre mesmo capítulo da hash corrente",
+        "pass": true
+      },
+      {
+        "name": "Busca limpa ao abrir resultado",
+        "pass": true
+      },
+      {
+        "name": "Deep link UC-06 revela capítulo",
+        "pass": true
+      },
+      {
+        "name": "Galeria 4 vistas",
+        "pass": true
+      },
+      {
+        "name": "Zoom aumenta",
+        "pass": true
+      },
+      {
+        "name": "Trocar diagrama restaura zoom",
+        "pass": true
+      },
+      {
+        "name": "B mantém domínio independente",
+        "pass": true
+      },
+      {
+        "name": "Mobile sem overflow 06-acompanhamento",
+        "pass": true
+      },
+      {
+        "name": "Mobile sem overflow diagramas",
+        "pass": true
+      },
+      {
+        "name": "Mobile sem overflow capitulo-9-contrato-proposto-entre-ui-e-api",
+        "pass": true
+      },
+      {
+        "name": "Sem erro JS",
+        "pass": true
+      },
+      {
+        "name": "Sem rede externa",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "external": []
+  },
+  "same_hash_regression": {
+    "retested": true,
+    "search_cleared": true,
+    "search_results_hidden": true
+  },
+  "checked_viewports": [
+    "1440x1000",
+    "390x844"
+  ],
+  "artifact_hashes": {
+    "docs/index.html": "05f9d02b530f0230b8795646fb98f9b8ada02e21b301154784e8555ed214a98f",
+    "docs/reader.js": "b3c6289c029cc281ba0fa8759d1fc12a027633faa3bbd23db9693510a36da355",
+    "docs/reader.css": "37875d67d8e7530a7b295c4a1678b2516dff1e945d4ccb0d4fbf5547b8c52c29",
+    "tools/hub/build-product-docs.mjs": "1047ff2033a2a7bcbae1ac17e99c40c09a866b945490e2e8441dcf4d57e04770"
+  },
+  "limitations": [
+    "Leitura estática e navegação local; não é auditoria integral de acessibilidade ou segurança.",
+    "Protótipo aprovado não foi editado nem revalidado por esta revisão do leitor.",
+    "A execução do backend e a aprovação institucional continuam futuras.",
+    "Resultados complementam, sem substituir, reader-redesign-verification.json."
+  ]
+}

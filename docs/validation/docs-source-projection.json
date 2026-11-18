@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "Cartão deriva alteração da fonte P-03",
+      "pass": true
+    },
+    {
+      "name": "Cartão deriva alteração da fonte O1.1",
+      "pass": true
+    },
+    {
+      "name": "Não duplicou IDs após regenerar",
+      "pass": true
+    },
+    {
+      "name": "Fonte original intacta",
+      "pass": true
+    }
+  ],
+  "scope": "Regeneração em cópia temporária. Fontes do projeto preservadas."
+}

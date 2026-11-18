@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import {execFileSync} from 'node:child_process';import {chromium} from 'playwright';
+const root=fileURLToPath(new URL('../../',import.meta.url));const temp=await fs.mkdtemp(path.join(os.tmpdir(),'hub-docs-projection-'));const checks=[];const test=(name,pass)=>{checks.push({name,pass:!!pass});if(!pass)throw Error(name)};let b;
+try{
+await fs.mkdir(temp+'/tools/hub',{recursive:true});await fs.cp(root+'/docs',temp+'/docs',{recursive:true});await fs.copyFile(root+'/tools/hub/build-product-docs.mjs',temp+'/tools/hub/build-product-docs.mjs');await fs.symlink(root+'/tools/hub/node_modules',temp+'/tools/hub/node_modules','dir');
+for(const [rel,id]of [['docs/ESPECIFICACAO.md','P-03'],['docs/openchoreo/ESTUDO.md','O1.1']]){const p=temp+'/'+rel,s=await fs.readFile(p,'utf8');const line=s.split('\n').find(x=>x.startsWith('| '+id+' |'));if(!line)throw Error('missing fixture row');const cells=line.split('|');cells[2]=' TAREFA ALTERADA NO MARKDOWN '+id+' ';await fs.writeFile(p,s.replace(line,cells.join('|')))}
+execFileSync(process.execPath,[temp+'/tools/hub/build-product-docs.mjs'],{cwd:temp});
+b=await chromium.launch({headless:true,executablePath:process.env.HUB_CHROME_PATH||undefined});const p=await b.newPage();await p.goto(pathToFileURL(temp+'/docs/index.html').href+'#06-acompanhamento');
+for(const id of ['P-03','O1.1'])test('Cartão deriva alteração da fonte '+id,(await p.locator('.task-card[data-task-id="'+id+'"]').innerText()).includes('TAREFA ALTERADA NO MARKDOWN '+id));
+test('Não duplicou IDs após regenerar',await p.locator('.task-card').count()===21);test('Fonte original intacta',!(await fs.readFile(root+'/docs/ESPECIFICACAO.md','utf8')).includes('TAREFA ALTERADA NO MARKDOWN'));console.log(JSON.stringify({checks,passed:checks.filter(x=>x.pass).length}));
+}finally{await b?.close();await fs.rm(temp,{recursive:true,force:true});await fs.writeFile(root+'/docs/validation/docs-source-projection.json',JSON.stringify({checks,scope:'Regeneração em cópia temporária. Fontes do projeto preservadas.'},null,2))}

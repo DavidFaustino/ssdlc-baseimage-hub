@@ -1,0 +1,1277 @@
+{
+  "method": "BMad Review — auditoria independente no Chrome real via Playwright, com perfil temporário",
+  "reviewed_on": "2026-11-18",
+  "request": "Percorrer as duas opções na versão atual, validar coerência do conteúdo, diagramas, tarefas, busca, histórico e mesmo pathname.",
+  "status": "Concluída após correções e reteste; nenhum achado aberto no recorte revisado.",
+  "authoritative_entry": "docs/index.html",
+  "views": [
+    "?visao=portal",
+    "?visao=own"
+  ],
+  "findings": [],
+  "resolved_findings": [
+    {
+      "location": "docs/openchoreo/ESTUDO.md / estudo-1, instalação de plugins",
+      "trigger_condition": "Na visão UI própria, instrução ativa exigia registrar versões OpenChoreo/Backstage/Node para criar pacotes.",
+      "guard_snippet": "Aplicar bloco de contexto portal à instrução de instalação.",
+      "potential_consequence": "Planejamento da UI própria incorporava pré-requisito exclusivo do portal.",
+      "resolution": "Bloco portal não aparece em own nem em sua busca; em portal continua disponível.",
+      "lens": "adversarial",
+      "status": "resolved"
+    },
+    {
+      "location": "docs/openchoreo/ESTUDO.md / estudo-3, camadas e Configuração C",
+      "trigger_condition": "Own mostrava plugin React/Backstage, BFF do portal e a seção operacional de hospedagem C.",
+      "guard_snippet": "Separar frontend próprio e portal, marcar aplicação das camadas e restringir seção C ao contexto portal.",
+      "potential_consequence": "Cliente próprio pareceria depender do portal e de uma configuração de hospedagem incompatível.",
+      "resolution": "Own mostra Frontend próprio e domínio comum; C, instruções e sumário exclusivos permanecem somente em portal.",
+      "lens": "adversarial",
+      "status": "resolved"
+    },
+    {
+      "location": "docs/openchoreo/ESTUDO.md / estudo-2, tabela de experiência",
+      "trigger_condition": "Tabela compartilhada definia documentação dentro do plugin também na UI própria.",
+      "guard_snippet": "Usar cliente escolhido e explicitar plugin OpenChoreo ou UI própria.",
+      "potential_consequence": "A documentação orientava implementação no cliente incorreto.",
+      "resolution": "Texto neutro por cliente aplicado à fonte e ao HTML.",
+      "lens": "adversarial",
+      "status": "resolved"
+    },
+    {
+      "location": "docs/reader.js / histórico de navegação",
+      "trigger_condition": "Portal Produto → Arquitetura → trocar UI própria → Voltar retornava URL portal, mas mantinha seletor, conteúdo e contexto own.",
+      "guard_snippet": "Reidratar visao de location.search em popstate/hashchange com proteção contra processamento duplicado da mesma URL.",
+      "potential_consequence": "URL, conteúdo, tarefas e resultado após refresh podiam representar opções diferentes.",
+      "resolution": "Retestados voltar, avançar e refresh: contexto corresponde à URL em todos.",
+      "lens": "adversarial",
+      "status": "resolved"
+    },
+    {
+      "location": "docs/openchoreo/ESTUDO.md / estudo-4, operação e falhas",
+      "trigger_condition": "Own ainda continha instrução incondicional de build e compatibilidade do plugin no upgrade do portal.",
+      "guard_snippet": "Condicionar exigência do plugin a A/C e definir build, release/rollback, sessão e API para B.",
+      "potential_consequence": "Aceite de operação da UI própria usaria critérios do portal.",
+      "resolution": "Frases explicitamente condicionadas por configuração; ambas verificadas no HTML final.",
+      "lens": "adversarial",
+      "status": "resolved"
+    }
+  ],
+  "fresh_verification": {
+    "checks_total": 234,
+    "checks_passed": 234,
+    "checks": [
+      {
+        "name": "portal área 01-produto mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "portal área 01-produto título correto",
+        "pass": true
+      },
+      {
+        "name": "portal seção #inicio visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #inicio mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-1-objetivo-e-limite-desta-entrega visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-1-objetivo-e-limite-desta-entrega mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-3-pessoas-tarefas-e-quatro-telas visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-3-pessoas-tarefas-e-quatro-telas mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-4-requisitos-funcionais visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-4-requisitos-funcionais mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-12-base-de-referencia-e-o-que-foi-reaproveitado visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-12-base-de-referencia-e-o-que-foi-reaproveitado mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal área 02-arquitetura mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "portal área 02-arquitetura título correto",
+        "pass": true
+      },
+      {
+        "name": "portal seção #diagramas visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #diagramas mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-2-alternativas-e-responsabilidades visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-2-alternativas-e-responsabilidades mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-0 visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-0 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-1 visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-1 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-3 visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-3 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal área 03-jornadas mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "portal área 03-jornadas título correto",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-6-casos-de-uso-ponta-a-ponta visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-6-casos-de-uso-ponta-a-ponta mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-7-regras-de-dominio-e-semantica-dos-estados visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-7-regras-de-dominio-e-semantica-dos-estados mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-2 visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-2 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal área 04-contratos mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "portal área 04-contratos título correto",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-8-dados-minimos-e-autoridade visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-8-dados-minimos-e-autoridade mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-9-contrato-proposto-entre-ui-e-api visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-9-contrato-proposto-entre-ui-e-api mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-4 visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-4 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal área 05-validacao mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "portal área 05-validacao título correto",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-5-requisitos-nao-funcionais visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-5-requisitos-nao-funcionais mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-10-rastreabilidade-e-aceite-do-prototipo visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-10-rastreabilidade-e-aceite-do-prototipo mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-6 visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-6 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal área 06-acompanhamento mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "portal área 06-acompanhamento título correto",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-11-trabalho-do-prototipo-e-integracao-futura visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #capitulo-11-trabalho-do-prototipo-e-integracao-futura mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-5 visível",
+        "pass": true
+      },
+      {
+        "name": "portal seção #estudo-5 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "portal task count",
+        "pass": true
+      },
+      {
+        "name": "portal integração proposta",
+        "pass": true
+      },
+      {
+        "name": "portal fonte P-01 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte P-01 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte P-03 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte P-03 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte P-04 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte P-04 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte P-05 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte P-05 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O0.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O0.1 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O0.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O0.2 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O0.3 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O0.3 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O1.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O1.1 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O1.4 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O1.4 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O1.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O1.2 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O1.3 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O1.3 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O2.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O2.1 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O2.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O2.2 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O3.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O3.1 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O3.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O3.2 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O4.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O4.1 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O4.3 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O4.3 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O4.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O4.2 visível",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O5.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "portal fonte O5.1 visível",
+        "pass": true
+      },
+      {
+        "name": "portal galeria opções",
+        "pass": true
+      },
+      {
+        "name": "portal zoom 0",
+        "pass": true
+      },
+      {
+        "name": "portal fit 0",
+        "pass": true
+      },
+      {
+        "name": "portal zoom 1",
+        "pass": true
+      },
+      {
+        "name": "portal fit 1",
+        "pass": true
+      },
+      {
+        "name": "portal zoom 3",
+        "pass": true
+      },
+      {
+        "name": "portal fit 3",
+        "pass": true
+      },
+      {
+        "name": "own área 01-produto mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "own área 01-produto título correto",
+        "pass": true
+      },
+      {
+        "name": "own seção #inicio visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #inicio mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-1-objetivo-e-limite-desta-entrega visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-1-objetivo-e-limite-desta-entrega mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-3-pessoas-tarefas-e-quatro-telas visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-3-pessoas-tarefas-e-quatro-telas mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-4-requisitos-funcionais visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-4-requisitos-funcionais mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-12-base-de-referencia-e-o-que-foi-reaproveitado visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-12-base-de-referencia-e-o-que-foi-reaproveitado mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own área 02-arquitetura mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "own área 02-arquitetura título correto",
+        "pass": true
+      },
+      {
+        "name": "own seção #diagramas visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #diagramas mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-2-alternativas-e-responsabilidades visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-2-alternativas-e-responsabilidades mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-0 visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-0 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-1 visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-1 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-3 visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-3 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-7 visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-7 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own área 03-jornadas mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "own área 03-jornadas título correto",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-6-casos-de-uso-ponta-a-ponta visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-6-casos-de-uso-ponta-a-ponta mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-7-regras-de-dominio-e-semantica-dos-estados visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-7-regras-de-dominio-e-semantica-dos-estados mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-2 visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-2 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own área 04-contratos mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "own área 04-contratos título correto",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-8-dados-minimos-e-autoridade visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-8-dados-minimos-e-autoridade mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-9-contrato-proposto-entre-ui-e-api visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-9-contrato-proposto-entre-ui-e-api mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-4 visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-4 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own área 05-validacao mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "own área 05-validacao título correto",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-5-requisitos-nao-funcionais visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-5-requisitos-nao-funcionais mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-10-rastreabilidade-e-aceite-do-prototipo visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-10-rastreabilidade-e-aceite-do-prototipo mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-6 visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-6 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own área 06-acompanhamento mantém HTML",
+        "pass": true
+      },
+      {
+        "name": "own área 06-acompanhamento título correto",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-11-trabalho-do-prototipo-e-integracao-futura visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #capitulo-11-trabalho-do-prototipo-e-integracao-futura mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-5 visível",
+        "pass": true
+      },
+      {
+        "name": "own seção #estudo-5 mesmo path",
+        "pass": true
+      },
+      {
+        "name": "own task count",
+        "pass": true
+      },
+      {
+        "name": "own integração proposta",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-01 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-01 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-02 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-02 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-03 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-03 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-04 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-04 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-05 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte P-05 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O0.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O0.2 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O0.3 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O0.3 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O0.4 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O0.4 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O1.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O1.1 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O1.4 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O1.4 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O1.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O1.2 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O1.3 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O1.3 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O2.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O2.1 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O2.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O2.2 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O3.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O3.1 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O3.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O3.2 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O4.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O4.1 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O4.3 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O4.3 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O4.2 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O4.2 visível",
+        "pass": true
+      },
+      {
+        "name": "own fonte O5.1 mesma página",
+        "pass": true
+      },
+      {
+        "name": "own fonte O5.1 visível",
+        "pass": true
+      },
+      {
+        "name": "own galeria opções",
+        "pass": true
+      },
+      {
+        "name": "own zoom 2",
+        "pass": true
+      },
+      {
+        "name": "own fit 2",
+        "pass": true
+      },
+      {
+        "name": "own zoom 3",
+        "pass": true
+      },
+      {
+        "name": "own fit 3",
+        "pass": true
+      },
+      {
+        "name": "Own não mostra seção operacional C",
+        "pass": true
+      },
+      {
+        "name": "Own mostra frontend próprio e não tabela plugin",
+        "pass": true
+      },
+      {
+        "name": "Voltar reidrata portal da URL",
+        "pass": true
+      },
+      {
+        "name": "Avançar reidrata own da URL",
+        "pass": true
+      },
+      {
+        "name": "Refresh preserva own",
+        "pass": true
+      },
+      {
+        "name": "Own não instrui instalar plugin",
+        "pass": true
+      },
+      {
+        "name": "portal busca respeita instrução exclusiva portal",
+        "pass": true
+      },
+      {
+        "name": "portal busca repetida abre conteúdo",
+        "pass": true
+      },
+      {
+        "name": "portal trocar visão limpa busca",
+        "pass": true
+      },
+      {
+        "name": "own busca respeita instrução exclusiva portal",
+        "pass": true
+      },
+      {
+        "name": "own busca repetida abre conteúdo",
+        "pass": true
+      },
+      {
+        "name": "own trocar visão limpa busca",
+        "pass": true
+      },
+      {
+        "name": "portal mobile 01-produto sem overflow",
+        "pass": true
+      },
+      {
+        "name": "portal mobile 02-arquitetura sem overflow",
+        "pass": true
+      },
+      {
+        "name": "portal mobile 03-jornadas sem overflow",
+        "pass": true
+      },
+      {
+        "name": "portal mobile 04-contratos sem overflow",
+        "pass": true
+      },
+      {
+        "name": "portal mobile 05-validacao sem overflow",
+        "pass": true
+      },
+      {
+        "name": "portal mobile 06-acompanhamento sem overflow",
+        "pass": true
+      },
+      {
+        "name": "portal mobile diagramas sem overflow",
+        "pass": true
+      },
+      {
+        "name": "own mobile 01-produto sem overflow",
+        "pass": true
+      },
+      {
+        "name": "own mobile 02-arquitetura sem overflow",
+        "pass": true
+      },
+      {
+        "name": "own mobile 03-jornadas sem overflow",
+        "pass": true
+      },
+      {
+        "name": "own mobile 04-contratos sem overflow",
+        "pass": true
+      },
+      {
+        "name": "own mobile 05-validacao sem overflow",
+        "pass": true
+      },
+      {
+        "name": "own mobile 06-acompanhamento sem overflow",
+        "pass": true
+      },
+      {
+        "name": "own mobile diagramas sem overflow",
+        "pass": true
+      },
+      {
+        "name": "Release portal explicitamente condicionado",
+        "pass": true
+      },
+      {
+        "name": "Release próprio especificado",
+        "pass": true
+      },
+      {
+        "name": "Sem JS errors",
+        "pass": true
+      },
+      {
+        "name": "Sem redeexterna",
+        "pass": true
+      }
+    ],
+    "javascript_errors": [],
+    "automatic_external_requests": [],
+    "viewports": [
+      "1440x1000",
+      "390x844"
+    ],
+    "previous_verdicts_reused_as_evidence": false
+  },
+  "coverage": {
+    "areas_per_view": 6,
+    "routes_visited": [
+      {
+        "view": "portal",
+        "area": "01-produto",
+        "route": "#inicio"
+      },
+      {
+        "view": "portal",
+        "area": "01-produto",
+        "route": "#capitulo-1-objetivo-e-limite-desta-entrega"
+      },
+      {
+        "view": "portal",
+        "area": "01-produto",
+        "route": "#capitulo-3-pessoas-tarefas-e-quatro-telas"
+      },
+      {
+        "view": "portal",
+        "area": "01-produto",
+        "route": "#capitulo-4-requisitos-funcionais"
+      },
+      {
+        "view": "portal",
+        "area": "01-produto",
+        "route": "#capitulo-12-base-de-referencia-e-o-que-foi-reaproveitado"
+      },
+      {
+        "view": "portal",
+        "area": "02-arquitetura",
+        "route": "#diagramas"
+      },
+      {
+        "view": "portal",
+        "area": "02-arquitetura",
+        "route": "#capitulo-2-alternativas-e-responsabilidades"
+      },
+      {
+        "view": "portal",
+        "area": "02-arquitetura",
+        "route": "#estudo-0"
+      },
+      {
+        "view": "portal",
+        "area": "02-arquitetura",
+        "route": "#estudo-1"
+      },
+      {
+        "view": "portal",
+        "area": "02-arquitetura",
+        "route": "#estudo-3"
+      },
+      {
+        "view": "portal",
+        "area": "03-jornadas",
+        "route": "#capitulo-6-casos-de-uso-ponta-a-ponta"
+      },
+      {
+        "view": "portal",
+        "area": "03-jornadas",
+        "route": "#capitulo-7-regras-de-dominio-e-semantica-dos-estados"
+      },
+      {
+        "view": "portal",
+        "area": "03-jornadas",
+        "route": "#estudo-2"
+      },
+      {
+        "view": "portal",
+        "area": "04-contratos",
+        "route": "#capitulo-8-dados-minimos-e-autoridade"
+      },
+      {
+        "view": "portal",
+        "area": "04-contratos",
+        "route": "#capitulo-9-contrato-proposto-entre-ui-e-api"
+      },
+      {
+        "view": "portal",
+        "area": "04-contratos",
+        "route": "#estudo-4"
+      },
+      {
+        "view": "portal",
+        "area": "05-validacao",
+        "route": "#capitulo-5-requisitos-nao-funcionais"
+      },
+      {
+        "view": "portal",
+        "area": "05-validacao",
+        "route": "#capitulo-10-rastreabilidade-e-aceite-do-prototipo"
+      },
+      {
+        "view": "portal",
+        "area": "05-validacao",
+        "route": "#estudo-6"
+      },
+      {
+        "view": "portal",
+        "area": "06-acompanhamento",
+        "route": "#capitulo-11-trabalho-do-prototipo-e-integracao-futura"
+      },
+      {
+        "view": "portal",
+        "area": "06-acompanhamento",
+        "route": "#estudo-5"
+      },
+      {
+        "view": "own",
+        "area": "01-produto",
+        "route": "#inicio"
+      },
+      {
+        "view": "own",
+        "area": "01-produto",
+        "route": "#capitulo-1-objetivo-e-limite-desta-entrega"
+      },
+      {
+        "view": "own",
+        "area": "01-produto",
+        "route": "#capitulo-3-pessoas-tarefas-e-quatro-telas"
+      },
+      {
+        "view": "own",
+        "area": "01-produto",
+        "route": "#capitulo-4-requisitos-funcionais"
+      },
+      {
+        "view": "own",
+        "area": "01-produto",
+        "route": "#capitulo-12-base-de-referencia-e-o-que-foi-reaproveitado"
+      },
+      {
+        "view": "own",
+        "area": "02-arquitetura",
+        "route": "#diagramas"
+      },
+      {
+        "view": "own",
+        "area": "02-arquitetura",
+        "route": "#capitulo-2-alternativas-e-responsabilidades"
+      },
+      {
+        "view": "own",
+        "area": "02-arquitetura",
+        "route": "#estudo-0"
+      },
+      {
+        "view": "own",
+        "area": "02-arquitetura",
+        "route": "#estudo-1"
+      },
+      {
+        "view": "own",
+        "area": "02-arquitetura",
+        "route": "#estudo-3"
+      },
+      {
+        "view": "own",
+        "area": "02-arquitetura",
+        "route": "#estudo-7"
+      },
+      {
+        "view": "own",
+        "area": "03-jornadas",
+        "route": "#capitulo-6-casos-de-uso-ponta-a-ponta"
+      },
+      {
+        "view": "own",
+        "area": "03-jornadas",
+        "route": "#capitulo-7-regras-de-dominio-e-semantica-dos-estados"
+      },
+      {
+        "view": "own",
+        "area": "03-jornadas",
+        "route": "#estudo-2"
+      },
+      {
+        "view": "own",
+        "area": "04-contratos",
+        "route": "#capitulo-8-dados-minimos-e-autoridade"
+      },
+      {
+        "view": "own",
+        "area": "04-contratos",
+        "route": "#capitulo-9-contrato-proposto-entre-ui-e-api"
+      },
+      {
+        "view": "own",
+        "area": "04-contratos",
+        "route": "#estudo-4"
+      },
+      {
+        "view": "own",
+        "area": "05-validacao",
+        "route": "#capitulo-5-requisitos-nao-funcionais"
+      },
+      {
+        "view": "own",
+        "area": "05-validacao",
+        "route": "#capitulo-10-rastreabilidade-e-aceite-do-prototipo"
+      },
+      {
+        "view": "own",
+        "area": "05-validacao",
+        "route": "#estudo-6"
+      },
+      {
+        "view": "own",
+        "area": "06-acompanhamento",
+        "route": "#capitulo-11-trabalho-do-prototipo-e-integracao-futura"
+      },
+      {
+        "view": "own",
+        "area": "06-acompanhamento",
+        "route": "#estudo-5"
+      }
+    ],
+    "task_source_links_clicked": 39,
+    "task_counts": {
+      "portal": 19,
+      "own": 20
+    },
+    "diagram_options": {
+      "portal": [
+        "A principal",
+        "C condicionada",
+        "comparação das configurações"
+      ],
+      "own": [
+        "B UI própria",
+        "comparação das configurações"
+      ]
+    },
+    "interactions": [
+      "Estado/fonte dos cartões",
+      "Cada subseção exposta pelo mapa de leitura",
+      "Busca repetida e troca de visão",
+      "Back/forward/refresh",
+      "Link direto",
+      "Zoom/ajustar por diagrama",
+      "Mobile nas seis áreas e galeria"
+    ]
+  },
+  "content_review": {
+    "portal": "Cliente OpenChoreo com domínio independente como principal; opção C preservada com condição portal adotado e serviço separado rejeitado.",
+    "own": "Cliente próprio com mesmo domínio independente; sem instruções de instalar plugin, seção operacional C, O0.1 ou diagrama principal A; O0.4 e P-02 presentes.",
+    "shared": "Requisitos, jornadas, contratos e autoridades comuns mantidos; tabela de camadas marca Ambas. Comparações A/B/C e histórico decisório explicitamente condicionados permanecem como referência compartilhada, não como instrução ativa da opção incompatível.",
+    "source_states": "Estados das tarefas de integração continuam Proposta/Proposta condicional, sem serem concluídos pela demonstração."
+  },
+  "navigation_boundary": "Áreas, subseções, diagramas, busca e fontes dos 39 cartões permanecem no pathname docs/index.html. Links opcionais ao protótipo, notas de pesquisa, JSON de evidência e citações externas foram identificados separadamente e não tratados como navegação documental principal.",
+  "captures": [
+    "context-independent-own-layers.png",
+    "context-independent-history.png"
+  ],
+  "artifact_hashes": {
+    "docs/index.html": "51cff300f5e807ac5bba2cdfae5f83681e405fb6479856aad960057184b8ad33",
+    "docs/reader.js": "fc017f3b07bc9911e29f8af220eb67c2f718355742f5676c8ddea9ff55f59363",
+    "docs/reader.css": "53ab549720c5029c2a962fb67290a8429f7df3ccfccf369abdd2740f18e7beb0",
+    "docs/ESPECIFICACAO.md": "80acc1dc49da8304aaae8a6f0e391d819954fd8d10b2b931cf94d1001c693734",
+    "docs/openchoreo/ESTUDO.md": "9908fa8d9a985ed5771e70c6d5c95937bd6c0c92ec0da1ade7d5f8581abb784b",
+    "tools/hub/build-product-docs.mjs": "6b91c6e564f87055137f7211529d530efb69cf560046c4bffc05ba2896b61335"
+  },
+  "limitations": [
+    "Auditoria de conteúdo e comportamento local; não comprova backend, autenticação, integração corporativa ou operação real.",
+    "Não substitui auditoria completa de acessibilidade/segurança nem aceite visual do usuário.",
+    "Revisor não alterou UI, fontes ou protótipo; correções foram realizadas pelo responsável e retestadas nesta rodada."
+  ]
+}

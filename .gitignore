@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.worktrees/
+.agents/
+.claude/
+.codex/
+.opencode/
+.bmad-loop/
+_bmad/
+_bmad-output/
+/experiments/

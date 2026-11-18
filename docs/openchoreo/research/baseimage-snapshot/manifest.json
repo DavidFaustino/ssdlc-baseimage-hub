@@ -1,0 +1,32 @@
+[
+  {
+    "path": "docs/processo/ARQUITETURA.md",
+    "git_blob_sha": "87254a5f66853414633713f013913bec59de34ec",
+    "html_url": "https://github.com/DavidFaustino/ssdlc-baseimage-hub/blob/docs/base-image-hub-milestone-20261110/docs/processo/ARQUITETURA.md"
+  },
+  {
+    "path": "docs/hub/ESPECIFICACAO.md",
+    "git_blob_sha": "496059e107a3d1371e94652fdaf94519bf38ac60",
+    "html_url": "https://github.com/DavidFaustino/ssdlc-baseimage-hub/blob/docs/base-image-hub-milestone-20261110/docs/hub/ESPECIFICACAO.md"
+  },
+  {
+    "path": "docs/piloto-distroless/ESPECIFICACAO.md",
+    "git_blob_sha": "b7af4f960bc89dae77c91ffbf20efea0d136af26",
+    "html_url": "https://github.com/DavidFaustino/ssdlc-baseimage-hub/blob/docs/base-image-hub-milestone-20261110/docs/piloto-distroless/ESPECIFICACAO.md"
+  },
+  {
+    "path": "docs/piloto-distroless/PLANO.md",
+    "git_blob_sha": "9534c4e8675076bdd1da0bfb241c884f98ef1e81",
+    "html_url": "https://github.com/DavidFaustino/ssdlc-baseimage-hub/blob/docs/base-image-hub-milestone-20261110/docs/piloto-distroless/PLANO.md"
+  },
+  {
+    "path": "docs/piloto-distroless/EXECUCAO.md",
+    "git_blob_sha": "f732dfe85456b847c7d716768d01bd8be6486353",
+    "html_url": "https://github.com/DavidFaustino/ssdlc-baseimage-hub/blob/docs/base-image-hub-milestone-20261110/docs/piloto-distroless/EXECUCAO.md"
+  },
+  {
+    "path": "index.html",
+    "git_blob_sha": "583f9f21531f8cc7bb39338865163cf9c22d6c26",
+    "html_url": "https://github.com/DavidFaustino/ssdlc-baseimage-hub/blob/docs/base-image-hub-milestone-20261110/index.html"
+  }
+]

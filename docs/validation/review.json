@@ -1,0 +1,191 @@
+{
+  "method": "BMad Review — lente adversarial independente; comparação documental, leitura de código e navegação real",
+  "reviewed_on": "2026-11-18",
+  "status": "Concluída — nenhum achado aberto no escopo revisado",
+  "authoritative_root": ".",
+  "scope": [
+    "prototype/index.html",
+    "prototype/app.js",
+    "prototype/styles.css",
+    "docs/ESPECIFICACAO.md",
+    "docs/openchoreo/ESTUDO.md",
+    "tools/hub/build-study.mjs"
+  ],
+  "reference": {
+    "source": "https://github.com/DavidFaustino/ssdlc-baseimage-hub/blob/main/index.html",
+    "retrieved_on": "2026-11-18",
+    "bytes": 51738,
+    "sha256": "2efae33415264f83af23a9eecc1ff6f0ca911afba5c46a0779f4e42fd9dbda51",
+    "scope": "Read-only UI reference; mutable main branch; synthetic scenario. Visual identity approved, functionality compared to current product.",
+    "final_prototype": "prototype/index.html"
+  },
+  "reference_snapshot_sha_verified": true,
+  "main_comparison": {
+    "preserved_or_recovered": [
+      "Rotinas produtoras e fontes coletoras, histórico conhecido e previsão desconhecida",
+      "CVEs e correções por artefato; zero distinto de não avaliado",
+      "SBOM/assinatura/hardening ausentes explícitos",
+      "Consumo por ambiente a partir dos registros das fichas",
+      "Hierarquia de operação, inventário unificado, documentação e planejamento",
+      "Pedidos tipados, confirmações, perfis demonstrativos e persistência"
+    ],
+    "deliberately_not_imported": [
+      "Homologação/Produção como etapas obrigatórias de uma base",
+      "Menus duplicados Catálogo/Jornada",
+      "Contagens, cronogramas e histórico fictícios do HTML antigo como fatos atuais",
+      "Estados de roadmap antigo como implementação concluída",
+      "Exportação isolada do DOM que perderia CSS/JS/documentação"
+    ]
+  },
+  "architecture_check": "A permanece principal: plugin OpenChoreo e serviço independente. B usa UI própria e mesmo serviço se portal não adotado. C hospeda domínio no portal apenas se portal aceito e serviço separado rejeitado. Um único domínio autoritativo; protótipo não aprova integração.",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "trigger_condition": "Diagramas genéricos exigiam run/tentativa para todo pedido",
+      "location": "docs/openchoreo/ESTUDO.md; tools/hub/build-study.mjs",
+      "resolution": "Vistas delimitadas a pedidos de execução; tabela distingue quatro operações.",
+      "status": "resolved"
+    },
+    {
+      "trigger_condition": "Estado local inválido quebrava renderização ou era descartado sem aviso",
+      "location": "prototype/app.js:hydrate",
+      "resolution": "Schema local validado e aviso persistente de recuperação.",
+      "status": "resolved"
+    },
+    {
+      "trigger_condition": "KPIs abriam listas com filtros antigos incompatíveis",
+      "location": "prototype/app.js:operationPage",
+      "resolution": "Links fornecem search/status completos.",
+      "status": "resolved"
+    },
+    {
+      "trigger_condition": "Fontes de outra família apareciam no contexto selecionado",
+      "location": "prototype/app.js:operationPage/routineContext",
+      "resolution": "Fontes e ausência de gate calculadas no escopo, incluindo aplicação UBI sem gate observado.",
+      "status": "resolved"
+    },
+    {
+      "trigger_condition": "Fingerprint impedia nova intenção de conteúdo idêntico",
+      "location": "prototype/app.js:submit",
+      "resolution": "Idempotência por chave; draft consumido uma vez por confirmação.",
+      "status": "resolved"
+    },
+    {
+      "trigger_condition": "Rotinas sem run não tinham consulta contratual definida",
+      "location": "docs/ESPECIFICACAO.md:9",
+      "resolution": "GET /v1/routines explicita produtor/coletor, escopo, fonte, previsão e histórico desconhecidos.",
+      "status": "resolved"
+    }
+  ],
+  "independent_browser_verification": {
+    "checks": [
+      {
+        "name": "Consumo agregado distingue produção histórica e homologação desconhecida",
+        "pass": true
+      },
+      {
+        "name": "Distroless ausente não vira zero uso",
+        "pass": true
+      },
+      {
+        "name": "Rotinas respeitam família",
+        "pass": true
+      },
+      {
+        "name": "Sem run ou agenda inventados",
+        "pass": true
+      },
+      {
+        "name": "Histórico UBI consistente",
+        "pass": true
+      },
+      {
+        "name": "Gate aplicação mantém parcial",
+        "pass": true
+      },
+      {
+        "name": "Link aponta última tentativa correta",
+        "pass": true
+      },
+      {
+        "name": "Volta preserva família",
+        "pass": true
+      },
+      {
+        "name": "Scan java21-17 distingue ausente/avaliado",
+        "pass": true
+      },
+      {
+        "name": "Controles explícitos java21-17",
+        "pass": true
+      },
+      {
+        "name": "Scan java21-18 distingue ausente/avaliado",
+        "pass": true
+      },
+      {
+        "name": "Controles explícitos java21-18",
+        "pass": true
+      },
+      {
+        "name": "Scan cert-ubi9 distingue ausente/avaliado",
+        "pass": true
+      },
+      {
+        "name": "Controles explícitos cert-ubi9",
+        "pass": true
+      },
+      {
+        "name": "Subject do scan correto",
+        "pass": true
+      },
+      {
+        "name": "Correção não é aplicada",
+        "pass": true
+      },
+      {
+        "name": "390 px sem overflow operation",
+        "pass": true
+      },
+      {
+        "name": "390 px sem overflow runs",
+        "pass": true
+      },
+      {
+        "name": "390 px sem overflow image/java21-18",
+        "pass": true
+      },
+      {
+        "name": "Sem erros JS",
+        "pass": true
+      },
+      {
+        "name": "Sem rede externa",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "network": []
+  },
+  "verification_summary": {
+    "checks": 21,
+    "passed": 21,
+    "viewport_desktop": "1440x1000",
+    "viewport_mobile": "390x844",
+    "external_requests": 0,
+    "javascript_errors": 0
+  },
+  "artifact_hashes": {
+    "prototype/index.html": "27d5604736c565a01a42b31709d57fab5ce70b2e8dadae285b8aa4af20322572",
+    "prototype/app.js": "9f80a15dcbedbe6e97f0cdc63a4d08a0a64f56894666669dbf484babf2f7598c",
+    "prototype/styles.css": "39311d210a86a24fbda91235fe69cc36e65129c3a1dbaa8d4c8f9a43c3a8d3c5",
+    "docs/ESPECIFICACAO.md": "f9546bd788cec2bfeb001cbbfe8aec028e6ee3d7c1b7c249eac7fff2f48f4c35",
+    "docs/openchoreo/ESTUDO.md": "9a741bc22656a4a5ae30579685b6e7887a6e8cf5c11035169f06849771537624"
+  },
+  "limitations": [
+    "Cenário sintético local; sem backend, autenticação real, integração corporativa ou validação criptográfica.",
+    "Revisão não certifica segurança ou completude de produção.",
+    "21 checagens independentes focam RF-17–19 e regressões relevantes; suíte ampla é registrada separadamente.",
+    "Sem agenda de coleta confirmada, atraso permanece indeterminado; sem fonte atual de runtime, consumo permanece histórico/desconhecido."
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "checks": [
+    {
+      "name": "Seis áreas de navegação",
+      "pass": true
+    },
+    {
+      "name": "Área #01-produto",
+      "pass": true
+    },
+    {
+      "name": "Desktop sem overflow #01-produto",
+      "pass": true
+    },
+    {
+      "name": "Área #02-arquitetura",
+      "pass": true
+    },
+    {
+      "name": "Desktop sem overflow #02-arquitetura",
+      "pass": true
+    },
+    {
+      "name": "Área #03-jornadas",
+      "pass": true
+    },
+    {
+      "name": "Desktop sem overflow #03-jornadas",
+      "pass": true
+    },
+    {
+      "name": "Área #04-contratos",
+      "pass": true
+    },
+    {
+      "name": "Desktop sem overflow #04-contratos",
+      "pass": true
+    },
+    {
+      "name": "Área #05-validacao",
+      "pass": true
+    },
+    {
+      "name": "Desktop sem overflow #05-validacao",
+      "pass": true
+    },
+    {
+      "name": "Área #06-acompanhamento",
+      "pass": true
+    },
+    {
+      "name": "Desktop sem overflow #06-acompanhamento",
+      "pass": true
+    },
+    {
+      "name": "21 tarefas únicas de duas fontes",
+      "pass": true
+    },
+    {
+      "name": "Acompanhamento sem buscador e selects",
+      "pass": true
+    },
+    {
+      "name": "Cartão de estado all",
+      "pass": true
+    },
+    {
+      "name": "Cartão de estado Verificada",
+      "pass": true
+    },
+    {
+      "name": "Cartão de estado Aguardando revisão",
+      "pass": true
+    },
+    {
+      "name": "Cartão de estado Proposta condicional",
+      "pass": true
+    },
+    {
+      "name": "Cartão de estado Proposta",
+      "pass": true
+    },
+    {
+      "name": "Aceite visível sem abrir detalhes",
+      "pass": true
+    },
+    {
+      "name": "Detalhe da tarefa abre",
+      "pass": true
+    },
+    {
+      "name": "Entrada única com duas opções",
+      "pass": true
+    },
+    {
+      "name": "Selecionar UI própria",
+      "pass": true
+    },
+    {
+      "name": "Opção UI própria abre arquitetura correspondente",
+      "pass": true
+    },
+    {
+      "name": "OpenChoreo abre arquitetura principal",
+      "pass": true
+    },
+    {
+      "name": "Quatro diagramas preservados",
+      "pass": true
+    },
+    {
+      "name": "Selecionar diagrama 0",
+      "pass": true
+    },
+    {
+      "name": "Selecionar diagrama 1",
+      "pass": true
+    },
+    {
+      "name": "Selecionar diagrama 3",
+      "pass": true
+    },
+    {
+      "name": "Ampliar diagrama",
+      "pass": true
+    },
+    {
+      "name": "Ajustar diagrama",
+      "pass": true
+    },
+    {
+      "name": "Busca contextual",
+      "pass": true
+    },
+    {
+      "name": "Resultado abre conteúdo",
+      "pass": true
+    },
+    {
+      "name": "Repetir busca com mesmo destino funciona",
+      "pass": true
+    },
+    {
+      "name": "Busca global vazia explicada",
+      "pass": true
+    },
+    {
+      "name": "Link antigo inicio",
+      "pass": true
+    },
+    {
+      "name": "Link antigo capitulo-3-pessoas-tarefas-e-quatro-telas",
+      "pass": true
+    },
+    {
+      "name": "Link antigo capitulo-11-trabalho-do-prototipo-e-integracao-futura",
+      "pass": true
+    },
+    {
+      "name": "Acompanhamento mobile sem overflow",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow #01-produto",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow #02-arquitetura",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow #03-jornadas",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow #04-contratos",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow #05-validacao",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow #06-acompanhamento",
+      "pass": true
+    },
+    {
+      "name": "Diagrama mobile sem overflow",
+      "pass": true
+    },
+    {
+      "name": "Zoom acessível teclado",
+      "pass": true
+    },
+    {
+      "name": "Sem erros JavaScript",
+      "pass": true
+    },
+    {
+      "name": "Sem requisições externas",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "scope": "Leitor documental e tarefas derivadas. Não valida integração de backend."
+}

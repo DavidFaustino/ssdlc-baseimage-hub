@@ -1,3 +1,5 @@
+> **Registro histórico da versão anterior.** A fonte atual do produto é [docs/ESPECIFICACAO.md](../ESPECIFICACAO.md), apresentada no [leitor único](../index.html). Este conteúdo é preservado para procedência e não prevalece sobre a especificação atual.
+
 # Especificação do produto e da interface — Base Image Hub
 
 > **Produto Base Image Hub — interface atual.** Esta especificação descreve a prévia existente. As propostas de alteração da arquitetura visual estão congeladas enquanto o [piloto Distroless](../piloto-distroless/README.md) é avaliado; o [de/para arquitetural](REVISAO-ARQUITETURA.md) permanece material de revisão, sem correções aplicadas à UI.

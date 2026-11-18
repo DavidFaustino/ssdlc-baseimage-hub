@@ -1,0 +1,150 @@
+{
+  "method": "BMad Review — adversarial independente de navegação por contexto",
+  "date": "2026-11-18",
+  "scope": [
+    "docs/index.html",
+    "docs/reader.js",
+    "tools/hub/build-product-docs.mjs",
+    "docs/ESPECIFICACAO.md",
+    "docs/openchoreo/ESTUDO.md"
+  ],
+  "status": "Concluída: nenhum achado aberto no recorte revisado; validação local não é aceite visual do usuário ou integração real.",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "location": "docs/reader.js — showRoute e troca de contexto",
+      "trigger_condition": "Deep link de tarefa exclusiva de outra visão permanecia escondido sem destino visível.",
+      "guard_snippet": "Deep link seleciona contexto compatível; troca explícita incompatível volta ao acompanhamento.",
+      "potential_consequence": "Tarefa compartilhada por URL ficava inacessível.",
+      "status": "resolved",
+      "retest": "portal#task-o0-4 seleciona own e mostra tarefa; trocar explicitamente para portal leva ao acompanhamento."
+    },
+    {
+      "location": "docs/reader.js — índice de busca",
+      "trigger_condition": "Busca em own incluía trecho da tarefa O0.1 escondida na tabela pelo contexto.",
+      "guard_snippet": "Recalcular texto pesquisável excluindo linhas ocultas pela visão atual.",
+      "potential_consequence": "Busca prometia conteúdo que o destino não mostrava no contexto selecionado.",
+      "status": "resolved",
+      "retest": "Buscar título específico de O0.1 em own retorna nenhum resultado."
+    }
+  ],
+  "browser_verification": {
+    "checks": [
+      {
+        "name": "Portal mostra 19 tarefas",
+        "pass": true
+      },
+      {
+        "name": "Portal inclui O0.1 e exclui O0.4/P02",
+        "pass": true
+      },
+      {
+        "name": "Fonte abre estudo integrado mesmo HTML",
+        "pass": true
+      },
+      {
+        "name": "Fonte estudo capítulo visível",
+        "pass": true
+      },
+      {
+        "name": "Own mostra20",
+        "pass": true
+      },
+      {
+        "name": "Own inclui O0.4 e exclui O0.1",
+        "pass": true
+      },
+      {
+        "name": "Alternância mantém HTML e grava contexto",
+        "pass": true
+      },
+      {
+        "name": "Reload mantém contexto",
+        "pass": true
+      },
+      {
+        "name": "Galeria portal inclui C",
+        "pass": true
+      },
+      {
+        "name": "C condicionado preservado",
+        "pass": true
+      },
+      {
+        "name": "Own troca diagrama B e mesma página",
+        "pass": true
+      },
+      {
+        "name": "Own galeria2",
+        "pass": true
+      },
+      {
+        "name": "Deep link escolhe contexto compatível",
+        "pass": true
+      },
+      {
+        "name": "Troca explícita sai de hash incompatível",
+        "pass": true
+      },
+      {
+        "name": "Busca não indexa tarefa fora do contexto",
+        "pass": true
+      },
+      {
+        "name": "Mobile sem overflow portal",
+        "pass": true
+      },
+      {
+        "name": "Mobile sem overflow own",
+        "pass": true
+      },
+      {
+        "name": "Sem erro JS",
+        "pass": true
+      },
+      {
+        "name": "Sem rede externa",
+        "pass": true
+      }
+    ],
+    "observations": [
+      {
+        "case": "deep link tarefa excluída",
+        "hash": "#task-o0-4",
+        "visible": true,
+        "body": "DOCUMENTAÇÃO SELECIONADA\n\nBase Image Hub · OpenChoreo\nPrimeira linha\nBase Image Hub · UI própria\nAlternativa de interface\n\nUI própria · alternativa de cliente · mesmo serviço independente.\n\nBase Image Hub · UI própria / Acompanhamento\n\nENTREGAS E DEPENDÊNCIAS\n\nDa demonstração à integração\n\nTarefas compartilhadas e específicas da opção selecionada, com estados e critérios próprios. As tarefas abaixo são projeções das tabelas de produto e arquitetu"
+      },
+      {
+        "case": "busca tarefa fora contexto own",
+        "results": "Nenhum resultado. Tente outro termo ou identificador."
+      }
+    ],
+    "errors": [],
+    "network": []
+  },
+  "summary": {
+    "passed": 19,
+    "checks": 19,
+    "desktop": "1440x1000",
+    "mobile": "390x844",
+    "task_counts": {
+      "portal": 19,
+      "own": 20
+    },
+    "diagram_counts": {
+      "portal": 3,
+      "own": 2
+    }
+  },
+  "architecture": "A e C preservadas no contexto OpenChoreo; C continua condicionada a portal aceito e serviço independente rejeitado. B consome mesmo domínio independente. Navegação principal e fontes das tarefas permanecem em docs/index.html.",
+  "artifact_hashes": {
+    "docs/index.html": "67031ef13c1ff16719db9c70c684b82313d50f4a80710e03d26e6f29922ce5dd",
+    "docs/reader.js": "fbfd6c2ccba9bc3f56f8c084f7a8f2f87a0d8439be21ec85f558d36cbab760a6",
+    "tools/hub/build-product-docs.mjs": "c6e33942363fa4bdc938dfc870219a8fc75cb2d7d94ec9c08e025a2f41d60588"
+  },
+  "limitations": [
+    "Cenário local, sem backend ou autorização real.",
+    "Protótipo aprovado não foi alterado nesta revisão.",
+    "Não substitui auditoria integral de acessibilidade/segurança nem revisão final do usuário."
+  ]
+}

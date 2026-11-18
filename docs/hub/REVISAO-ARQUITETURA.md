@@ -1,3 +1,5 @@
+> **Registro histórico da versão anterior.** A fonte atual do produto é [docs/ESPECIFICACAO.md](../ESPECIFICACAO.md), apresentada no [leitor único](../index.html). Este conteúdo é preservado para procedência e não prevalece sobre a especificação atual.
+
 # DE/PARA — Arquitetura da UI e processo de imagens base
 
 > **Revisão da arquitetura do produto — propostas congeladas.** O de/para está preservado para avaliação depois da discussão do [piloto Distroless](../piloto-distroless/README.md). Não altera o ciclo mostrado na interface nem define o novo processo aprovado.

@@ -1,0 +1,17 @@
+{
+  "name": "base-image-hub-docs-validation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-study.mjs && node build-product-docs.mjs",
+    "check": "node check-study.mjs && node check-product-docs.mjs && node check-prototype.mjs && node check-consolidation.mjs && node check-links.mjs && node check-docs-source-projection.mjs && node check-context-navigation.mjs"
+  },
+  "devDependencies": {
+    "marked": "17.0.5",
+    "mermaid": "11.17.0",
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

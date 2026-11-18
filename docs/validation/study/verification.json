@@ -1,0 +1,177 @@
+{
+  "checks": [
+    {
+      "name": "landing",
+      "pass": true
+    },
+    {
+      "name": "chapter 0",
+      "pass": true
+    },
+    {
+      "name": "chapter 1",
+      "pass": true
+    },
+    {
+      "name": "chapter 2",
+      "pass": true
+    },
+    {
+      "name": "chapter 3",
+      "pass": true
+    },
+    {
+      "name": "chapter 4",
+      "pass": true
+    },
+    {
+      "name": "chapter 5",
+      "pass": true
+    },
+    {
+      "name": "chapter 6",
+      "pass": true
+    },
+    {
+      "name": "chapter 7",
+      "pass": true
+    },
+    {
+      "name": "gallery",
+      "pass": true
+    },
+    {
+      "name": "diagram 0",
+      "pass": true
+    },
+    {
+      "name": "diagram 1",
+      "pass": true
+    },
+    {
+      "name": "diagram 2",
+      "pass": true
+    },
+    {
+      "name": "diagram 3",
+      "pass": true
+    },
+    {
+      "name": "diagram 4",
+      "pass": true
+    },
+    {
+      "name": "diagram 5",
+      "pass": true
+    },
+    {
+      "name": "diagram 6",
+      "pass": true
+    },
+    {
+      "name": "diagram 7",
+      "pass": true
+    },
+    {
+      "name": "diagram 8",
+      "pass": true
+    },
+    {
+      "name": "diagram 9",
+      "pass": true
+    },
+    {
+      "name": "ten diagrams",
+      "pass": true
+    },
+    {
+      "name": "decision registered",
+      "pass": true
+    },
+    {
+      "name": "platform portability and alternative documented",
+      "pass": true
+    },
+    {
+      "name": "approval and portability tasks",
+      "pass": true
+    },
+    {
+      "name": "next",
+      "pass": true
+    },
+    {
+      "name": "prev",
+      "pass": true
+    },
+    {
+      "name": "zoom",
+      "pass": true
+    },
+    {
+      "name": "fit",
+      "pass": true
+    },
+    {
+      "name": "search",
+      "pass": true
+    },
+    {
+      "name": "search return",
+      "pass": true
+    },
+    {
+      "name": "empty search",
+      "pass": true
+    },
+    {
+      "name": "desktop no overflow",
+      "pass": true
+    },
+    {
+      "name": "deep link",
+      "pass": true
+    },
+    {
+      "name": "mobile chapter",
+      "pass": true
+    },
+    {
+      "name": "mobile no viewport overflow",
+      "pass": true
+    },
+    {
+      "name": "single mobile document",
+      "pass": true
+    },
+    {
+      "name": "mobile gallery",
+      "pass": true
+    },
+    {
+      "name": "mobile gallery no viewport overflow",
+      "pass": true
+    },
+    {
+      "name": "keyboard navigation",
+      "pass": true
+    },
+    {
+      "name": "no javascript errors",
+      "pass": true
+    },
+    {
+      "name": "offline no external requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "study-desktop.png",
+    "study-gallery.png",
+    "study-mobile.png",
+    "study-mobile-gallery.png"
+  ],
+  "limitation": "Verifica leitor documental, não plugin nem integração de produto."
+}

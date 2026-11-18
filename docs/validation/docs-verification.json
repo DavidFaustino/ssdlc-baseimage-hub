@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "name": "Capítulo inicio",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-1-objetivo-e-limite-desta-entrega",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-2-alternativas-e-responsabilidades",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-3-pessoas-tarefas-e-quatro-telas",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-4-requisitos-funcionais",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-5-requisitos-nao-funcionais",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-6-casos-de-uso-ponta-a-ponta",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-7-regras-de-dominio-e-semantica-dos-estados",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-8-dados-minimos-e-autoridade",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-9-contrato-proposto-entre-ui-e-api",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-10-rastreabilidade-e-aceite-do-prototipo",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-11-trabalho-do-prototipo-e-integracao-futura",
+      "pass": true
+    },
+    {
+      "name": "Capítulo capitulo-12-base-de-referencia-e-o-que-foi-reaproveitado",
+      "pass": true
+    },
+    {
+      "name": "Capítulo diagramas",
+      "pass": true
+    },
+    {
+      "name": "Quatro vistas de arquitetura",
+      "pass": true
+    },
+    {
+      "name": "Busca por contrato",
+      "pass": true
+    },
+    {
+      "name": "Retorno busca",
+      "pass": true
+    },
+    {
+      "name": "Busca vazia",
+      "pass": true
+    },
+    {
+      "name": "Link protótipo",
+      "pass": true
+    },
+    {
+      "name": "Abre protótipo",
+      "pass": true
+    },
+    {
+      "name": "Volta documento",
+      "pass": true
+    },
+    {
+      "name": "Mobile sem overflow",
+      "pass": true
+    },
+    {
+      "name": "Navegação teclado",
+      "pass": true
+    },
+    {
+      "name": "Galeria mobile sem overflow",
+      "pass": true
+    },
+    {
+      "name": "Sem erros JS",
+      "pass": true
+    },
+    {
+      "name": "Sem rede externa",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "limitation": "Leitor local e protótipo demonstrativo; nenhuma integração real validada."
+}
