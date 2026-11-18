@@ -66,7 +66,7 @@ Personas descrevem responsabilidades, não novos papéis corporativos aprovados.
 
 | Destino operacional | Conteúdo e tarefa | Detalhe e saída |
 |---|---|---|
-| **Operação** | Situação agregada, execuções, bloqueios, pedidos e fontes desatualizadas | Acesso ao mesmo registro usado nas outras telas; indicadores com unidade e contexto. |
+| **Operação** | Fila por imagem, com bloqueios primeiro e lacunas de evidência em seguida. Resumo por camada abre o histórico filtrado. Fontes e consumo ficam sob consulta | Acesso ao mesmo registro usado nas outras telas; indicadores com unidade e contexto. |
 | **Imagens** | Famílias e versões, digest/plataforma e situação observada | Ficha única com pai/filhos, gates, evidências, publicação, consumo e ações permitidas. |
 | **Execuções** | Runs e tentativas, etapas, resultados e vínculos | Investigar evidência, abrir imagem e solicitar reexecução elegível. |
 | **Pedidos** | Intenções locais ou, no produto futuro, recibos duráveis | Alvo, tipo, ator, motivo, estado e correlação; navegar para tentativa quando conhecida. |
@@ -97,7 +97,7 @@ A [referência `main/index.html`](https://github.com/DavidFaustino/ssdlc-baseima
 
 | Origem no HTML aprovado | Destino na versão consolidada | Decisão e justificativa |
 |---|---|---|
-| Visão geral: KPIs, alertas e últimas execuções | Operação | Preservar hierarquia visual e acesso ao detalhe; calcular contagens das mesmas fixtures filtradas, sem copiar valores fixos. |
+| Visão geral: KPIs, alertas e últimas execuções | Operação | Cada pendência abre a tentativa bloqueada ou a ficha com evidências. O histórico completo fica em Execuções, com resultado do workflow e decisão da camada em colunas distintas. Rotinas e fontes ficam recolhidas até consulta. |
 | Jornada das imagens + Catálogo | Imagens e ficha única | Unificar busca, versões e acompanhamento. Etapas de execução ficam na tentativa; gate/publicação/consumo permanecem separados. Não recriar dois inventários. |
 | Fluxo “da origem à produção” | Resumo da cadeia na ficha e contexto na documentação | Preservar orientação; ambiente é observação do consumidor, não etapa global obrigatória de toda base. Não reinterpretar processo canônico. |
 | Automações: resultado, última/próxima execução e histórico | Execuções, com contexto das rotinas produtoras e coletoras | Recuperar observabilidade de rotina e atraso. Previsão e histórico só aparecem se conhecidos na fixture/fonte; não criar agendador do Hub nem barras de sete dias inventadas. |

@@ -145,7 +145,7 @@
       "pass": true
     },
     {
-      "name": "KPI remove busca incompatível",
+      "name": "Triagem abre a tentativa bloqueada apesar da busca anterior",
       "pass": true
     },
     {
