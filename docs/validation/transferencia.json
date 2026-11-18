@@ -1,0 +1,136 @@
+{
+  "method": "Revisão independente do restaurador offline e testes em diretórios temporários",
+  "date": "2026-11-18",
+  "status": "Concluída; nenhum achado aberto no escopo testado.",
+  "scope": [
+    "transferencia/restaurar.py",
+    "tools/transferencia/gerar.py",
+    "transferencia/pacote.json",
+    "transferencia/partes/"
+  ],
+  "findings": [],
+  "resolved_findings": [
+    {
+      "location": "transferencia/restaurar.py:restore",
+      "trigger_condition": "Verificação de destino existente ignorava flag executável do manifesto.",
+      "potential_consequence": "Arquivo100755 sem+x era declarado verificado, mas não executava diretamente.",
+      "guard_snippet": "Conferir a flag executável em POSIX sem modificar destino.",
+      "status": "resolved",
+      "retest": "Remover+x após restaurar agora faz verificação falhar."
+    },
+    {
+      "location": "transferencia/restaurar.py:safe_path",
+      "trigger_condition": "Variação .GIT era aceita apesar da proibição de metadados Git.",
+      "potential_consequence": "Filesystem sem distinção de maiúsculas interpreta o nome como .git.",
+      "guard_snippet": "Proibir cada componente .git com normalização NFC e casefold.",
+      "status": "resolved",
+      "retest": ".GIT/config rejeitado antes da escrita."
+    },
+    {
+      "location": "transferencia/restaurar.py:safe_path",
+      "trigger_condition": "Caracteres e nomes reservados Windows escapavam da checagem de portabilidade.",
+      "potential_consequence": "Pacote aceito pela validação poderia falhar ao criar arquivos no Windows.",
+      "guard_snippet": "Rejeitar caracteres proibidos e COM/LPT com normalização NFKC.",
+      "status": "resolved",
+      "retest": "invalid?.txt, bad<name>.txt e COM¹.txt rejeitados antes da escrita."
+    }
+  ],
+  "independent_checks": [
+    {
+      "name": "UTF8 CRLF binary bytes",
+      "passed": true
+    },
+    {
+      "name": "Executable preserved initially",
+      "passed": true
+    },
+    {
+      "name": "Verify catches missing executable",
+      "passed": true
+    },
+    {
+      "name": "Existing file symlink rejected",
+      "passed": true
+    },
+    {
+      "name": "case collision rejected",
+      "passed": true
+    },
+    {
+      "name": "unicode prefix conflict rejected",
+      "passed": true
+    },
+    {
+      "name": "traversal rejected",
+      "passed": true
+    },
+    {
+      "name": "absolute Windows rejected",
+      "passed": true
+    },
+    {
+      "name": "git exact rejected",
+      "passed": true
+    },
+    {
+      "name": "All-content validation precedes destination write",
+      "passed": true
+    },
+    {
+      "name": "Missing chunk rejected",
+      "passed": true
+    }
+  ],
+  "additional_unsafe_path_checks": [
+    {
+      "path": ".GIT/config",
+      "rejected": true
+    },
+    {
+      "path": "invalid?.txt",
+      "rejected": true
+    },
+    {
+      "path": "bad<name>.txt",
+      "rejected": true
+    },
+    {
+      "path": "COM¹.txt",
+      "rejected": true
+    }
+  ],
+  "real_package_verification": {
+    "files": 156,
+    "parts": 11,
+    "bundle_id": "82586ad611ad996102fe3421228a7560ccc8f0e3b45bcd60a42c5fa6506e37ac",
+    "base_revision": "2705a7f5ed26640f28f5e47a0a36c60a02226a29",
+    "single_equals_reversed_parts": true,
+    "payload_matches_worktree_bytes": true,
+    "restored_bytes_exact": true,
+    "posix_execute_flags_exact": true,
+    "verify_preserves_mtimes": true
+  },
+  "offline_review": "Restaurador utiliza apenas biblioteca padrão, lê pacote local e escreve arquivos; não faz fetch de URLs nem executa conteúdo restaurado. Gerador recusa modos não regulares, symlinks e alvos fora do projeto.",
+  "artifact_hashes": {
+    "transferencia/restaurar.py": "c539c90a2ae5a5f65e8eff707b5e746503fae3cac49df5ff21355544ffe2c92d",
+    "tools/transferencia/gerar.py": "65a26f9ab1a432399114d33f5a78550386c87ea974d20871251c3e4453fc6a9b"
+  },
+  "limitations": [
+    "Validação executada em POSIX. Regras de nomes Windows foram exercitadas no parser, sem execução em Windows nesta rodada.",
+    "Capturas opcionais omitidas são as declaradas no perfil do pacote.",
+    "Relatório excluído do payload para evitar geração recursiva."
+  ],
+  "maintainer_full_restored_workflow": {
+    "restore_single": "passed",
+    "restore_11_parts": "passed",
+    "all_156_files_equal_source_bytes": true,
+    "repeated_verify_no_changes": true,
+    "fresh_npm_ci_offline_and_build": "passed",
+    "ui_docs_checks_passed": 234,
+    "local_links_checked": 187,
+    "poc_tests_passed": 18,
+    "poc_hashes_passed": 55,
+    "unit_tests_restorer": 21,
+    "scope": "Executado em cópia reconstruída, sem depender de arquivos extras do diretório original."
+  }
+}
