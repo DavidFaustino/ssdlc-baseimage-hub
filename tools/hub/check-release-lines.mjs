@@ -35,7 +35,10 @@ try {
       const diagram = page.locator('#diagramas svg:visible');
       await diagram.waitFor();
       assert.equal(await page.locator('#diagram-select').inputValue(), '4');
-      assert.match(await diagram.textContent(), /ECR/);
+      const labels = (await diagram.textContent()).replace(/\s+/g, '');
+      for (const label of ['ECR', 'Disponibilidade indeterminada', 'Sem novidade', 'Aberto ou fechado sem merge', 'digest']) {
+        assert.ok(labels.includes(label.replace(/\s+/g, '')), view + ' / ramo ausente: ' + label);
+      }
       await page.reload();
       await diagram.waitFor();
       assert.equal(await page.locator('#diagram-select').inputValue(), '4');
@@ -82,6 +85,17 @@ try {
   assert.match(text, /produç/i);
   assert.doesNotMatch(await delivery.locator('[data-stage="adoption"]').innerText(), /billing-worker/i);
   checks.push('PR e observações de adoção por ambiente acessíveis pela execução da aplicação');
+  await verify('Ficha e Operação conservam os destinos esperados de payments-api', async () => {
+    await page.goto(prototype.href + '#/image/payments-42');
+    const coverage = page.locator('#consumers');
+    assert.match(await coverage.innerText(), /payments-api · Homologação/);
+    assert.match(await coverage.innerText(), /payments-api · Produção/);
+    await page.goto(prototype.href + '#/operation');
+    await page.getByText('Fontes e consumo por ambiente', {exact:true}).click();
+    const row = page.locator('#consumption-summary .row').filter({hasText:'Homologação'});
+    assert.match(await row.innerText(), /payments-api/);
+    assert.match(await row.innerText(), /billing-worker/);
+  });
   assert.deepEqual(errors, []);
   const report = { checks, errors, scope: 'Documentação e protótipo sintético local.' };
   await writeFile(new URL('docs/validation/release-lines.json', root), JSON.stringify(report, null, 2) + '\n');

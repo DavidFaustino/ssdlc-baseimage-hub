@@ -1,0 +1,52 @@
+{
+  "base_revisada": "9206310",
+  "metodo": "BMAD Review, lente adversarial, seguida de testes com dados sintéticos alterados no navegador.",
+  "achados_e_correcoes": [
+    [
+      "Cobertura de ambientes",
+      "A ficha de payments-api omitia Homologação, embora a execução a esperasse. Ficha e resumo incluem ambientes esperados com observação desconhecida."
+    ],
+    [
+      "Descoberta",
+      "O diagrama tratava falha de consulta como espera pela imagem. O caminho de falha preserva a última observação e indica nova consulta."
+    ],
+    [
+      "Retorno ao filtro",
+      "O atalho de Node 24 alterava a família ao voltar à Operação. O contexto de origem é preservado."
+    ],
+    [
+      "Tag publicada",
+      "A busca ignorava a tag imutável exibida no catálogo. A referência de publicação pode ser pesquisada e conferida na ficha."
+    ],
+    [
+      "Histórico da certificação",
+      "Avançar o catálogo alterava ou quebrava a execução antiga. A tentativa aponta para seu recibo de publicação."
+    ],
+    [
+      "Bloqueio no JFrog",
+      "A divergência no manifesto não impedia a apresentação da cadeia aprovada. Cada transição exige evidência correlacionada."
+    ],
+    [
+      "Histórico do PR",
+      "O FROM incorporado era lido da declaração atual da aplicação. Agora pertence ao registro do PR, com o commit incorporado."
+    ],
+    [
+      "Frescor",
+      "Um registro atualizado ainda aparecia como antigo. Estado e horário são obtidos da observação."
+    ],
+    [
+      "Identidade da aquisição",
+      "Faltava a identidade da descoberta independente da entrada do workflow. O vínculo exige correspondência da referência, digest e plataforma na origem, aquisição e tentativa."
+    ],
+    [
+      "Contrato de PR",
+      "A ação de abrir ou localizar um PR estava no estudo e faltava na lista de operações propostas. Ambos os clientes usam o tipo proposto open_update_pr."
+    ]
+  ],
+  "provas": [
+    "../../tools/hub/check-catalog-boundaries.mjs",
+    "../../tools/hub/check-delivery-boundaries.mjs",
+    "release-lines.json"
+  ],
+  "alcance": "Protótipo local e documentação nos contextos UI própria e OpenChoreo. A integração com sistemas reais segue planejada."
+}

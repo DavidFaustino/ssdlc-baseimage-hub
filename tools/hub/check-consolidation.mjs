@@ -16,7 +16,7 @@ check('Sem menus duplicados',await p.locator('[data-route]').count()===4);
 await p.getByText('Fontes e consumo por ambiente',{exact:true}).click();const coverage=p.locator('#consumption-summary');
 check('Produção e homologação são consumo',await coverage.locator('.row').count()===2&&(await coverage.innerText()).includes('Ambientes dos consumidores'));
 check('Observação de produção desatualizada',/Desatualizado/.test(await coverage.locator('.row').filter({hasText:'Produção'}).innerText()));
-check('Runtime homologação desconhecido',/1 runtime desconhecido/.test(await coverage.locator('.row').filter({hasText:'Homologação'}).innerText()));
+check('Runtime homologação desconhecido',/2 runtime desconhecido/.test(await coverage.locator('.row').filter({hasText:'Homologação'}).innerText()) && (await coverage.locator('.row').filter({hasText:'Homologação'}).innerText()).includes('payments-api'));
 await coverage.getByRole('link',{name:'Ver relações →'}).first().click();await p.locator('#consumers').waitFor();
 check('Cobertura abre mesma ficha com digest',(await p.locator('#consumers').innerText()).includes('payments-api')&&(await p.locator('#page').innerText()).includes('sha256:'));
 await go('operation','Operação');await p.locator('#family').selectOption('distroless');await p.getByText('Fontes e consumo por ambiente',{exact:true}).click();

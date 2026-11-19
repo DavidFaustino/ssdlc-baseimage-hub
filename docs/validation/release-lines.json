@@ -7,7 +7,8 @@
     "Catálogo mantém certificadas distintas para linhas da mesma família",
     "Somente as seis tentativas produtoras entram em Execuções",
     "Aquisição via JFrog, publicação e passagem da certificada para a derivada e a aplicação",
-    "PR e observações de adoção por ambiente acessíveis pela execução da aplicação"
+    "PR e observações de adoção por ambiente acessíveis pela execução da aplicação",
+    "Ficha e Operação conservam os destinos esperados de payments-api"
   ],
   "errors": [],
   "scope": "Documentação e protótipo sintético local."

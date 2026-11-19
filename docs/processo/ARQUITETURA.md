@@ -69,7 +69,12 @@ Estes são vínculos semânticos para descrever o processo, não um novo schema,
 <!-- ciclo-por-linha -->
 ```mermaid
 flowchart TB
-  D["Descoberta diária nas fontes oficiais autorizadas"] --> T{"Qual mudança foi identificada?"}
+  D["Descoberta diária nas fontes oficiais autorizadas"] --> Q{"Consulta concluída com evidência?"}
+  Q -->|"Falha ou cobertura insuficiente"| I["Disponibilidade indeterminada. Preservar última observação e reconsultar"]
+  I --> D
+  Q -->|"Sim"| T{"Qual mudança foi identificada?"}
+  T -->|"Sem novidade"| M["Registrar consulta e manter linha e pendências existentes"]
+  M --> D
   T -->|"Nova major"| H["Encaminhar à homologação e à decisão de suporte"]
   H -->|"Suporte aceito"| N["Cadastrar nova linha e selecionar imagem oficial homologada"]
   H -->|"Pendente ou recusada"| R["Registrar decisão e preservar linhas em uso"]
@@ -89,8 +94,12 @@ flowchart TB
   C -->|"Reprovada"| X
   C -->|"Aprovada"| U["Publicar e confirmar a derivada no ECR por digest"]
   U --> PR["Abrir ou localizar PR no repositório da aplicação para seu pai real"]
-  PR --> CI["Acompanhar revisão, build, testes e digest da aplicação no CI"]
-  CI --> DEP["Acompanhar deploy e observar digest em cada ambiente"]
+  PR --> REV{"PR incorporado na revisão alvo?"}
+  REV -->|"Aberto ou fechado sem merge"| HOLD["Registrar situação do PR e builds de validação disponíveis"]
+  REV -->|"Sim"| CI["Verificar build da revisão, pai consumido, testes e digest produzido"]
+  CI --> DEP{"Digest desse build observado no ambiente?"}
+  DEP -->|"Sim"| OBS["Registrar adoção nesse ambiente com horário e frescor da observação"]
+  DEP -->|"Diferente, ausente ou desatualizado"| UNK["Mostrar versão observada e limite da evidência de adoção atual"]
 ```
 
 ### Decisões e evidências do fluxo-alvo
