@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Mermaid da galeria idêntico à fonte canônica",
+    "Fluxo compartilhado e contexto persistente: portal",
+    "Fluxo compartilhado e contexto persistente: own",
+    "Aguardando upstream tem pendência própria, anterior à tentativa",
+    "Catálogo mantém certificadas distintas para linhas da mesma família",
+    "Somente as seis tentativas produtoras entram em Execuções",
+    "Aquisição via JFrog, publicação e passagem da certificada para a derivada e a aplicação",
+    "PR e observações de adoção por ambiente acessíveis pela execução da aplicação"
+  ],
+  "errors": [],
+  "scope": "Documentação e protótipo sintético local."
+}

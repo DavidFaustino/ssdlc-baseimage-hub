@@ -57,10 +57,6 @@
       "pass": true
     },
     {
-      "name": "own contagem de estado",
-      "pass": true
-    },
-    {
       "name": "own fonte da tarefa no mesmo index",
       "pass": true
     },

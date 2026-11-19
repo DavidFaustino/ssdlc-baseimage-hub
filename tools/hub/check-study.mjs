@@ -7,7 +7,7 @@ function check(name,value){checks.push({name,pass:!!value});if(!value)throw Erro
 check('landing',await page.locator('#p0').isVisible());await page.screenshot({path:out+'/study-desktop.png',fullPage:false});
 for(let i=0;i<8;i++){await page.locator(`nav a[data-page=p${i}]`).click();await page.locator('#p'+i).waitFor({state:'visible'});check('chapter '+i,await page.locator('#p'+i).isVisible());}
 await page.locator('nav a[data-page=galeria]').click();await page.locator('#galeria').waitFor({state:'visible'});check('gallery',await page.locator('#galeria').isVisible());for(let i=0;i<await page.locator("#diagram-select option").count();i++){await page.locator('#diagram-select').selectOption(''+i);check('diagram '+i,await page.locator(`figure[data-diagram="${i}"] svg`).isVisible());}
-check('ten diagrams',await page.locator('#diagram-select option').count()===10);
+check('Galeria inclui o fluxo canônico por linha',await page.locator('#diagram-select option').count()===11 && (await page.locator('figure[data-diagram="10"] svg').textContent()).includes('ECR'));
 check('decision registered',await page.locator('#p1').textContent().then(t=>t.includes('Decisão AD-OC-01')&&t.includes('Não equivale a aprovação institucional')));
 check('platform portability and alternative documented',await page.locator('#p3').textContent().then(t=>t.includes('O que muda se trocarmos de plataforma')&&t.includes('Configuração C preservada')&&t.includes('extrair ou portar')));
 check('approval and portability tasks',await page.locator('#p5').textContent().then(t=>t.includes('O0.3')&&t.includes('O4.3')));

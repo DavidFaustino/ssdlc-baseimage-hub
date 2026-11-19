@@ -34,7 +34,7 @@ for (const [id,expected] of [['java21-18',['1','1','1']],['java21-17',['0','0','
  check('Controles sem evidência explícitos '+id,await p.locator('.control-list .badge').filter({hasText:'Desconhecido'}).count()===3);
 }
 await go('operation','Operação');await p.getByRole('link',{name:'Arquitetura',exact:true}).click();await p.locator('#diagramas').waitFor({state:'visible'});
-check('Contexto arquitetura abre galeria local',p.url().includes('/docs/index.html#diagramas')&&await p.locator('#diagramas svg').count()===4);
+check('Contexto arquitetura abre galeria local',p.url().includes('/docs/index.html#diagramas')&&await p.locator('#diagramas svg').count()===5);
 await p.getByRole('link',{name:/^Abrir protótipo/}).click();await p.getByRole('link',{name:'Roadmap',exact:true}).click();
 await p.locator('#capitulo-11-trabalho-do-prototipo-e-integracao-futura').waitFor({state:'visible'});
 check('Roadmap abre plano real do material',(await p.locator('#capitulo-11-trabalho-do-prototipo-e-integracao-futura').innerText()).includes('O0.1–O5.1'));

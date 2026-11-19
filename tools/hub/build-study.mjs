@@ -103,7 +103,8 @@ const diagrams=[
  H --> Q[O2.1 / pedido durável e testes de retomada]
  U --> E[O2.2 / habilitar ação]
  Q --> E
- L --> R[O3.1 / linhagem e consumo]
+ L --> R[O3.1 / linhagem, PR e adoção]
+ Q --> R
  R --> CT[O3.2 / contexto da aplicação conforme cliente]
  U --> CT
  E --> T[O4.1 e O4.3 / operação e aceite da hospedagem]
@@ -174,6 +175,15 @@ const diagrams=[
  C --> ONE
  PROTO[Prototipação local autorizada / dados sintéticos] -. Não equivale a aprovação .-> START`}
 ];
+// The delivery options share the same operational process and Mermaid source.
+const architecture = await fs.readFile(path.join(root, 'docs/processo/ARQUITETURA.md'), 'utf8');
+const lifecycleDiagram = architecture.match(/<!-- (?:ciclo-por-linha|fluxo-proposto-do-hub) -->\s*`{3}mermaid\s*\n([\s\S]*?)\n`{3}/);
+if (!lifecycleDiagram) throw new Error('Diagrama canônico do ciclo por linha ausente.');
+diagrams.push({
+  title: 'Da descoberta à adoção por linha de versão',
+  caption: 'Fluxo proposto para OpenChoreo e UI própria. A publicação atualiza a linha correspondente. O consumo é acompanhado por aplicação e ambiente.',
+  src: lifecycleDiagram[1]
+});
 const browser=await chromium.launch({headless:true,executablePath:process.env.HUB_CHROME_PATH||undefined});
 const page=await browser.newPage({viewport:{width:1600,height:1000}});
 await page.setContent('<html><body><div id="out"></div></body></html>');

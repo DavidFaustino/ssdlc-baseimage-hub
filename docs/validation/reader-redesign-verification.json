@@ -105,7 +105,7 @@
       "pass": true
     },
     {
-      "name": "Quatro diagramas preservados",
+      "name": "Galeria inclui as quatro vistas e o ciclo por linha",
       "pass": true
     },
     {
@@ -118,6 +118,10 @@
     },
     {
       "name": "Selecionar diagrama 3",
+      "pass": true
+    },
+    {
+      "name": "Selecionar diagrama 4",
       "pass": true
     },
     {

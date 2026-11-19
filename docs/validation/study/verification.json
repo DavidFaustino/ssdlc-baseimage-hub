@@ -81,7 +81,11 @@
       "pass": true
     },
     {
-      "name": "ten diagrams",
+      "name": "diagram 10",
+      "pass": true
+    },
+    {
+      "name": "Galeria inclui o fluxo canônico por linha",
       "pass": true
     },
     {

@@ -46,3 +46,26 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
   [data-runs-table] td{display:block;white-space:normal;overflow-wrap:anywhere;padding:6px 8px;border:0}
   [data-runs-table] .mobile-field{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
 }
+
+.catalog-panel { margin-bottom: 20px }
+.major-line { display: grid; grid-template-columns: minmax(110px, .6fr) minmax(0, 2.4fr); gap: 16px; padding: 16px 20px; border-top: 1px solid var(--line) }
+.major-line h3, .delivery-stages h3 { font-size: 15px; margin: 0 0 4px }
+.major-line small, .major-line dt, .delivery-stages dt { display: block; color: var(--muted); font-size: 11px }
+.major-line .badge { margin-top: 6px }
+.major-line dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 }
+.major-line dd, .delivery-stages dd { margin: 4px 0 0; overflow-wrap: anywhere }
+.major-line code, .delivery-stages code { display: block; font-size: 11px; white-space: normal; overflow-wrap: anywhere; margin: 4px 0 }
+.major-line:focus { outline: 2px solid var(--red-dark); outline-offset: -2px }
+.delivery-stages { margin: 0; padding: 0 20px 12px 40px }
+.delivery-stages > li { padding: 12px 0; border-bottom: 1px solid var(--line) }
+.delivery-stages > li:last-child { border-bottom: 0 }
+.delivery-stages p { margin: 4px 0 7px }
+.delivery-stages dl { margin: 8px 0 }
+.delivery-stages [aria-current=step] { color: var(--muted); font-size: 12px }
+.adoption-list { padding: 0; list-style: none }
+.adoption-list li { margin: 8px 0 }
+@media (max-width: 740px) {
+  .major-line { grid-template-columns: 1fr; padding: 14px 15px; gap: 8px }
+  .major-line dl { grid-template-columns: 1fr; gap: 8px }
+  .delivery-stages { padding-inline: 32px 15px }
+}

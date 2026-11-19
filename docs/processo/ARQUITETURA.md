@@ -1,6 +1,6 @@
 # Processo de imagens base — arquitetura de referência
 
-**Referência compartilhada do processo existente, revisada em 12/11/2026.** Esta página reúne o AS-IS informado pelo responsável e os registros de engenharia. Descreve responsabilidades, artefatos e transições; não comprova a execução de todos os jobs corporativos. Uma decisão aprovada de evolução também não é, por si só, evidência de implementação.
+**Referência compartilhada do processo de imagens, revisada em 18/11/2026.** As seções 1 a 3 descrevem a cadeia informada pelo responsável e os vínculos que permitem verificá-la. A seção 4 confronta a rotina informada com o fluxo-alvo de descoberta, certificação e adoção. Os workflows corporativos originais e suas execuções ainda precisam ser examinados para determinar quais transições já estão automatizadas.
 
 ## 1. Finalidade e três camadas
 
@@ -26,8 +26,9 @@ flowchart TB
   G1 -->|"aprovada"| E1["ECR: base certificada por digest"]
   E1 --> A["ARCH IMG Base: FROM da base; composição e build"]
   A --> S2["Scans e controles da derivada"]
-  S2 --> G2["Certificação / publicação da derivada: modalidade a conciliar"]
-  G2 --> E2["ECR / catálogo: derivada por digest"]
+  S2 --> G2{"Decisão da derivada: modalidade a conciliar"}
+  G2 -->|"reprovada"| F2["Registrar motivo e encaminhar tratamento"]
+  G2 -->|"aprovada"| E2["ECR / catálogo: derivada por digest"]
   E2 --> APP["Aplicação: FROM da derivada, código e build"]
   APP --> AC["Controles do CI da aplicação conforme seu contrato"]
   AC --> AR["Imagem da aplicação: release, commit e digest"]
@@ -59,13 +60,52 @@ Estes são vínculos semânticos para descrever o processo, não um novo schema,
 - Aprovação do pai não aprova o filho. A correção de um pacote na origem também não comprova o conteúdo final após composição ou dependências acrescentadas.
 - Atualizar uma tag da base não altera uma aplicação já construída. É necessário reconstruí-la para incorporar o novo pai e verificar sua implantação separadamente.
 
-## 4. Rotina diária, reauditoria e propagação
+## 4. Descoberta, certificação e adoção por linha
 
-A documentação registra rebuild diário das duas bases e consumo da derivada no próximo CI da aplicação. Uma reauditoria de segurança é outro evento: a decisão registrada estabelece que, quando o artefato passa, a reauditoria não exige rebuild; quando há risco crítico/alto aplicável, exige correção e rebuild/redeploy pelo processo competente.
+**Rotina informada.** Os registros descrevem rebuild diário das duas bases em matrix e consumo da derivada no próximo CI da aplicação. Uma reauditoria aprovada dispensa rebuild segundo a DEC-003. Risco crítico ou alto aplicável exige tratamento, com correção, rebuild e redeploy pelo processo competente. A cobertura do mapa de consumidores, a automação de PRs e a observação de cada ambiente ainda precisam de evidência corporativa.
 
-Isso não significa que uma reconstrução produza uma correção inexistente. O tratamento depende de o componente estar afetado e de haver entrada/receita corrigida disponível. Sem fix, seguir mitigação/exceção e reavaliação previstas no processo, sem declarar a imagem corrigida.
+**Fluxo-alvo.** A descoberta diária acompanha o que a origem oficial autorizada publicou e o que mudou para cada linha suportada. Essa entrada orienta o trabalho de homologação ou correção. A rotina diária de builds segue o contrato dos workflows existentes.
 
-Para propagar uma atualização, é necessário saber quais derivadas usam o digest da base e quais aplicações usam cada derivada. A referência anterior registrava ausência de mapa confiável de todos os consumidores; a cobertura atual desse vínculo não foi auditada. Uma publicação no ECR não deve ser contada como todas as aplicações atualizadas.
+<!-- ciclo-por-linha -->
+```mermaid
+flowchart TB
+  D["Descoberta diária nas fontes oficiais autorizadas"] --> T{"Qual mudança foi identificada?"}
+  T -->|"Nova major"| H["Encaminhar à homologação e à decisão de suporte"]
+  H -->|"Suporte aceito"| N["Cadastrar nova linha e selecionar imagem oficial homologada"]
+  H -->|"Pendente ou recusada"| R["Registrar decisão e preservar linhas em uso"]
+  T -->|"Correção em linha suportada"| V{"Há imagem oficial da linha e plataforma com a correção?"}
+  V -->|"Ainda não ou evidência insuficiente"| W["Registrar pendência e reconsultar a origem no próximo ciclo"]
+  W --> D
+  V -->|"Sim"| J["Obter pelo repositório remoto JFrog e conferir digest e plataforma"]
+  N --> J
+  J -->|"Conferência falhou"| X["Registrar bloqueio, tratar causa e validar em nova tentativa"]
+  J -->|"Conferência passou"| B["Aplicar hardening, gerar a imagem e executar scans e controles"]
+  B --> G{"Decisão do fluxo de certificação com evidências"}
+  G -->|"Reprovada"| X
+  G -->|"Aprovada"| E["Publicar no ECR com tag imutável e digest próprio"]
+  E --> P["Após confirmar a publicação, atualizar a última certificada da linha"]
+  P --> A["Identificar o pai usado e atualizar a receita da derivada que o consome"]
+  A --> C{"Build da derivada, scans, testes e decisão próprios"}
+  C -->|"Reprovada"| X
+  C -->|"Aprovada"| U["Publicar e confirmar a derivada no ECR por digest"]
+  U --> PR["Abrir ou localizar PR no repositório da aplicação para seu pai real"]
+  PR --> CI["Acompanhar revisão, build, testes e digest da aplicação no CI"]
+  CI --> DEP["Acompanhar deploy e observar digest em cada ambiente"]
+```
+
+### Decisões e evidências do fluxo-alvo
+
+| Transição | Condição de avanço e registro |
+|---|---|
+| Descoberta → homologação ou acompanhamento | Identificar família, linha, origem oficial, plataforma, versão e instante da consulta. Para uma nova major, o responsável registra a decisão de suporte, compatibilidade avaliada e receita autorizada. A entrada em suporte habilita certificar a linha. A migração das aplicações que usam uma major anterior exige decisão própria. |
+| Vulnerabilidade → imagem oficial corrigida | Correlacionar o advisory ou boletim aplicável, o pacote e a versão corrigida com o conteúdo da imagem publicada para a linha/plataforma. Anúncio de fix em pacote ou mudança de digest isolada são sinais para investigar. Enquanto faltar uma imagem com essa evidência, registrar a pendência, a origem consultada e a próxima verificação. Seguir mitigação ou exceção conforme a política aplicável. Uma falha de consulta deixa a disponibilidade indeterminada. |
+| Origem → aquisição corporativa | Resolver a imagem pelo repositório remoto do JFrog, registrar referência esperada e efetivamente obtida, conferir digest e plataforma contra a origem autorizada. Em imagem multiplataforma, comparar índice e manifesto da plataforma nos respectivos níveis. Divergência ou cache defasado bloqueia a entrada e requer nova conferência. |
+| Aquisição → base certificada | Registrar receita/commit e tentativa de hardening, scan da imagem produzida, políticas e evidências referentes ao digest final. Relacionar a correção ao pacote presente no resultado. O workflow e o responsável pelo gate registram decisão e causa. Em reprovação ou falha, tratar a causa e abrir nova tentativa quando houver nova entrada ou receita adequada. |
+| Aprovação → última certificada por linha | Após aprovação, publicar no ECR com tag imutável e digest final. Confirmar a publicação antes de atualizar a referência lógica da última certificada daquela família, linha e plataforma. Registrar a publicação precedente e a nova. Usar a ordem de promoção autorizada da linha para reconciliar eventos e tentativas fora de ordem. Falha de publicação, reprovação e versões de outra linha preservam a referência vigente. |
+| Base → derivada → PR da aplicação | Resolver o pai direto a partir da receita e da proveniência do build, incluindo o estágio do Dockerfile quando pertinente. Quando o pai da aplicação for uma derivada, atualizar primeiro essa derivada, obter sua decisão e confirmar a publicação de seu digest. O PR da aplicação propõe esse digest no ponto em que o pai é configurado. Se houver evidência de consumo direto de uma certificada, aplicar o mesmo critério ao pai comprovado. Vínculo desconhecido fica pendente de identificação. |
+| PR → adoção por ambiente | Registrar repositório, referência de destino, ponto da receita, digest proposto e estado do PR. Reconciliar PR existente para o mesmo consumidor e alvo antes de abrir outro. Distinguir PR aberto, fechado ou incorporado, build e testes da aplicação, publicação do digest filho, deploy e digest observado no ambiente. Builds de validação do PR podem anteceder o merge. Para confirmar adoção, ligar o artefato implantado ao build que consumiu o pai pretendido e observar esse digest no ambiente indicado. |
+
+A aprovação técnica de cada imagem e a decisão de suporte vêm de seus responsáveis. Cabe ao Hub expor essas decisões e coordenar pedidos autorizados com as respectivas fontes. O estado de produção pode continuar em uma base anterior mesmo depois de um PR incorporado e de um deploy em homologação.
 
 ## 5. Estado conhecido e divergências preservadas
 
