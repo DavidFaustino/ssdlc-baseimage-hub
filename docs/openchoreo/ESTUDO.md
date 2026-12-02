@@ -244,7 +244,7 @@ A tabela abaixo é a fonte do planejamento de integração deste estudo; a espec
 | O4.1 | Provar falhas, recuperação, rotação, backup e upgrade. | Proposta | O2.2; O3.1; O3.2 | Duplicatas, evento perdido, rate limit, restart e restauração preservam pedidos e vínculos; interrupção da interface e do backend respeita o comportamento de A/B/C; B inclui deploy/rollback da UI e sessão. | Ambas |
 | O4.3 | Verificar independência do portal e preparar estratégia de troca. | Proposta | O0.3; O2.2; O3.1; O3.2 | Em A/B, cliente autorizado consulta/acompanha pedidos e serviço processa eventos com interface indisponível; registrar remapeamento de identidade/catálogo, sessão e hospedagem. Em C, documentar extração/migração necessária e seu acoplamento, sem afirmar independência de deploy. | Ambas |
 | O4.2 | Entregar runbook de instalação/operação e decisão de ampliação. | Proposta | O4.1; O4.3 | Outra pessoa instala e diagnostica; recuperação, limites e responsabilidades, incluindo troca de portal, explícitos. | Ambas |
-| O5.1 | Apresentar os resultados reais do piloto Distroless. | Proposta | O3.1; piloto técnico executado | Antes/depois e Quarkus/Angular comprovados por camada; resultados parciais continuam parciais. | Ambas |
+| O5.1 | Apresentar no Hub os resultados do piloto Distroless já executado. | Proposta | O3.1; resultados documentados do piloto | Antes/depois e Quarkus/Angular comprovados por camada; resultados parciais continuam parciais. | Ambas |
 
 ### Rastreabilidade do aceite
 

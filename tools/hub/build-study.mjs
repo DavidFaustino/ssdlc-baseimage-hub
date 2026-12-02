@@ -111,7 +111,7 @@ const diagrams=[
  R --> T
  CT --> T
  T --> F[O4.2 / runbook e decisão de ampliação]
- P[Piloto Distroless P0–P6] --> D[O5.1 / apresentar resultados reais]
+ P[Resultados do piloto Distroless P0–P6] --> D[O5.1 / apresentar resultados no Hub]
  R --> D`}
 ,
 {title:'Troca de plataforma — o que muda e permanece',caption:'A para B ou outro cliente: trocar o portal exige adaptar UI, confiança da identidade, hospedagem e catálogo quando usado. Serviço e dados permanecem se os contratos e sistemas externos continuarem compatíveis; migração não tem custo zero.',src:`flowchart TB

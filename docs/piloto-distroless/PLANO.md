@@ -2,7 +2,20 @@
 
 **Estado: planejamento em revisão; nenhuma história executada por este documento.** Este plano entrega uma trilha adicional, com duas aplicações existentes, preservando as bases atuais. Não autoriza criar scripts, alterar workflows ou executar o ambiente antes da revisão do recorte e dos contratos. Leia [Preparação](EXECUCAO.md) e [Especificação](ESPECIFICACAO.md).
 
-## 1. Como acompanhar
+## 1. Ordem de execução e relação com o Hub
+
+A validação Distroless acontece primeiro, na esteira existente. Após a decisão sobre o piloto, a equipe do Hub usa os registros que a esteira já emite para preparar sua integração.
+
+| Etapa | Responsabilidade | Entrega e critério de avanço |
+|---|---|---|
+| **Delimitar a mudança — P0** | A engenharia analisa os repositórios, Dockerfiles e workflows reais. Os responsáveis pela esteira validam o recorte, os controles e o ambiente de teste. | Proposta por repositório, revisão, arquivo e job, com o comportamento atual, a alteração mínima, as dependências e a evidência de aceite. Identificar quem confirma cada lacuna. |
+| **Construir a trilha de teste — P1–P3** | A engenharia implementa o recorte aprovado na esteira existente. Os responsáveis pelos controles avaliam cada camada antes da publicação de teste. | A certificada aprovada e publicada libera as derivadas. As derivadas aprovadas e publicadas liberam as aplicações. Cada passagem registra digest e plataforma do pai consumido, revisão da receita, execução, digest do filho e decisão do controle. |
+| **Validar e decidir — P4–P6** | A engenharia executa os casos acordados com as aplicações reais e consolida os resultados. Os responsáveis pelo piloto avaliam a continuidade. | Evidências de antes e depois por camada, testes das aplicações, resultados de falha e reversão e instruções de reprodução. A decisão registra se a trilha será mantida, ajustada ou descartada e quais casos ficaram parciais. |
+| **Retomar o Hub após a decisão** | A equipe do Hub usa o mapa da esteira em O0.2, as amostras reais nos contratos e na leitura em O1.1/O1.2 e os vínculos entre artefatos em O3.1. | O5.1 apresenta no Hub os resultados do piloto já executado. A apresentação depende dos resultados documentados e da integração de linhagem. |
+
+A primeira entrega para revisão é uma proposta com uma linha por mudança: repositório e revisão, arquivo e job, comportamento atual, alteração mínima, dependência, função responsável e evidência de aceite. A [preparação](EXECUCAO.md) detalha as amostras. A [arquitetura compartilhada](../processo/ARQUITETURA.md#3-contratos-e-evidências-entre-camadas) define os contratos. O [roadmap do Hub](../openchoreo/ESTUDO.md#5-um-piloto-de-integração-antes-de-ampliar) define o aceite das tarefas de integração.
+
+### Como acompanhar
 
 Cada história só muda para concluída quando sua entrega e evidência de aceite estiverem disponíveis. Uma implementação futura deve registrar executor, revisão, tentativa e resultado; não transformar a data deste plano em data de execução. Não há prazos estimados antes de conhecer aplicações, acesso, runners e artefatos.
 
